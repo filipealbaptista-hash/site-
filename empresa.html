@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8" />
+  <!-- Aplica o tema e a acessibilidade guardados antes de a página aparecer (evita "piscar") -->
+  <script>try{var d=document.documentElement;if(localStorage.getItem("tema")==="claro")d.setAttribute("data-tema","claro");var a=JSON.parse(localStorage.getItem("acessibilidade")||"{}");for(var k in a){if(a[k])d.setAttribute("data-a11y-"+k,a[k]===true?"":a[k])}}catch(e){}</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Empresa — Pathfinder Technologies</title>
+  <meta name="description" content="Conhece a Pathfinder Technologies, a empresa portuguesa por trás da RouteTrack." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/png" href="images/logo.png" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+
+  <!-- BARRA DE NAVEGAÇÃO -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark">
+          <img src="images/logo.png" alt="">
+        </span>
+        <div class="brand-texto">
+          <span class="brand-name">Route<span class="accent">Track</span></span>
+          <small class="brand-sub">by Pathfinder Technologies</small>
+        </div>
+      </a>
+      <div class="nav-panel">
+        <nav class="nav">
+          <a href="index.html">Início</a>
+          <a href="index.html#recursos">Funcionalidades</a>
+          <a href="index.html#como-funciona">Como funciona</a>
+          <a href="index.html#planos">Planos</a>
+          <a href="empresa.html">Empresa</a>
+        </nav>
+        <div class="header-actions">
+          <a class="btn btn-ghost" href="contacto.html">Entrar em contacto</a>
+          <a class="btn btn-primary" href="index.html#planos">Testar grátis</a>
+        </div>
+      </div>
+      <button class="nav-toggle" aria-label="Abrir menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- TOPO DA PÁGINA -->
+    <section class="empresa-hero">
+      <div class="container">
+        <span class="eyebrow">A nossa história</span>
+        <h1>Pathfinder <span class="accent">Technologies</span></h1>
+        <p class="lead">Criámos a RouteTrack para simplificar a gestão logística de pequenas e médias empresas, através de tecnologia móvel acessível e eficiente.</p>
+      </div>
+    </section>
+
+    <!-- SOBRE NÓS -->
+    <section class="section" id="sobre-nos">
+      <div class="container">
+        <div class="sobre-grid">
+
+          <!-- Texto sobre a empresa -->
+          <div class="sobre-texto">
+            <span class="eyebrow">Sobre nós</span>
+            <h2>Quem somos</h2>
+            <p class="sobre-destaque">Somos uma empresa portuguesa que desenvolve tecnologia para a logística.</p>
+            <p>
+              A Pathfinder Technologies nasceu de uma ideia simples: muitas pequenas e médias empresas
+              ainda organizam as entregas com papel, folhas de Excel e chamadas telefónicas. Isso faz
+              perder tempo, quilómetros e clientes.
+            </p>
+            <p>
+              A <strong>RouteTrack</strong> é o nosso primeiro produto, desenvolvido de raiz para resolver
+              esses problemas. Junta o planeamento das rotas, o acompanhamento dos entregadores e o
+              registo de cada entrega numa só plataforma.
+            </p>
+          </div>
+
+          <!-- Missão e visão -->
+          <div class="sobre-cards">
+            <article class="card card-linha">
+              <div class="icon"><img src="images/alvo.svg" alt=""></div>
+              <div>
+                <h3>A nossa missão</h3>
+                <p>Simplificar a gestão logística de empresas portuguesas através de tecnologia móvel acessível, eficiente e fácil de usar.</p>
+              </div>
+            </article>
+            <article class="card card-linha">
+              <div class="icon"><img src="images/olho.svg" alt=""></div>
+              <div>
+                <h3>A nossa visão</h3>
+                <p>Ser a plataforma de referência para gestão de entregas em Portugal, tornando a logística mais simples para todos.</p>
+              </div>
+            </article>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- VALORES -->
+    <section class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Valores</span>
+          <h2>O que nos move</h2>
+          <p class="section-sub">Três ideias que orientam tudo o que fazemos.</p>
+        </div>
+        <ol class="valores">
+          <li class="valor">
+            <span class="valor-num" aria-hidden="true">01</span>
+            <div>
+              <h3>Simplicidade</h3>
+              <p>Acreditamos que a tecnologia deve ser simples. Cada funcionalidade da RouteTrack foi pensada para qualquer pessoa conseguir usar, sem precisar de formação.</p>
+            </div>
+          </li>
+          <li class="valor">
+            <span class="valor-num" aria-hidden="true">02</span>
+            <div>
+              <h3>Inovação</h3>
+              <p>Procuramos sempre novas formas de resolver problemas antigos, usando tecnologia moderna e acessível.</p>
+            </div>
+          </li>
+          <li class="valor">
+            <span class="valor-num" aria-hidden="true">03</span>
+            <div>
+              <h3>Made in Portugal</h3>
+              <p>Nascemos em Portugal e conhecemos de perto a realidade das empresas de entrega cá: as ruas, os horários e os clientes.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- TECNOLOGIA -->
+    <section class="section" id="tecnologia">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Tecnologia</span>
+          <h2>A tecnologia por trás da RouteTrack</h2>
+          <p class="section-sub">Tecnologias escolhidas para serem simples, fiáveis e sem custos desnecessários.</p>
+        </div>
+
+        <!-- Diagrama: Painel (gestor) ⇄ Firebase ⇄ App (entregador) -->
+        <div class="arquitetura">
+          <article class="card tec-no">
+            <div class="icon"><img src="images/web.png" alt=""></div>
+            <span class="step-quem gestor">Painel web · Gestor</span>
+            <h3>React</h3>
+            <p>Painel web para o gestor, acessível em qualquer browser.</p>
+          </article>
+
+          <div class="tec-ligacao" aria-hidden="true">
+            <span class="tec-ponto"></span>
+            <span class="tec-ponto volta"></span>
+          </div>
+
+          <article class="card tec-no tec-centro">
+            <div class="icon"><img src="images/base-dados.png" alt=""></div>
+            <span class="step-quem tempo-real">Tempo real</span>
+            <h3>Firebase</h3>
+            <p>Base de dados em tempo real que sincroniza o gestor e o entregador.</p>
+          </article>
+
+          <div class="tec-ligacao" aria-hidden="true">
+            <span class="tec-ponto"></span>
+            <span class="tec-ponto volta"></span>
+          </div>
+
+          <article class="card tec-no">
+            <div class="icon"><img src="images/app.svg" alt=""></div>
+            <span class="step-quem entregador">App mobile · Entregador</span>
+            <h3>Flutter</h3>
+            <p>App para Android e iOS com uma única base de código.</p>
+          </article>
+        </div>
+
+        <p class="tec-nota">
+          Quando o entregador marca uma entrega como feita, o gestor vê a mudança no painel no mesmo instante.
+        </p>
+      </div>
+    </section>
+
+    <!-- CONTACTOS -->
+    <section class="section section-alt" id="contactos">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Contactos</span>
+          <h2>Fala connosco</h2>
+          <p class="section-sub">Tens alguma questão sobre a RouteTrack? Estamos aqui para ajudar.</p>
+        </div>
+        <div class="contactos-grid">
+
+          <!-- Informações de contacto -->
+          <div class="contacto-info">
+            <div class="contacto-item">
+              <div class="icon"><img src="images/email.png" alt=""></div>
+              <div>
+                <h3>Email</h3>
+                <p>geral@pathfindertechnologies.pt</p>
+              </div>
+            </div>
+            <div class="contacto-item">
+              <div class="icon"><img src="images/gps.png" alt=""></div>
+              <div>
+                <h3>Morada</h3>
+                <p>Lisboa, Portugal</p>
+              </div>
+            </div>
+            <div class="contacto-item">
+              <div class="icon"><img src="images/relogio.png" alt=""></div>
+              <div>
+                <h3>Horário</h3>
+                <p>Segunda a Sexta — 9h às 18h</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Chamada para o formulário -->
+          <div class="contacto-cta">
+            <h3>Tens alguma questão?</h3>
+            <p>Escreve-nos e respondemos o mais depressa possível.</p>
+            <a class="btn btn-primary btn-lg" href="contacto.html">Entrar em contacto</a>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- RODAPÉ -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <a class="brand" href="index.html">
+          <span class="brand-mark">
+            <img src="images/logo.png" alt="">
+          </span>
+          <div class="brand-texto">
+            <span class="brand-name">Route<span class="accent">Track</span></span>
+            <small class="brand-sub">by Pathfinder Technologies</small>
+          </div>
+        </a>
+        <p>Rotas inteligentes para a tua operação de entregas.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Produto</h4>
+        <a href="index.html#recursos">Funcionalidades</a>
+        <a href="index.html#como-funciona">Como funciona</a>
+        <a href="index.html#planos">Planos</a>
+      </div>
+      <div class="footer-col">
+        <h4>Empresa</h4>
+        <a href="empresa.html#sobre-nos">Sobre nós</a>
+        <a href="#tecnologia">Tecnologia</a>
+        <a href="empresa.html#contactos">Contactos</a>
+      </div>
+      <div class="footer-col">
+        <h4>Legal</h4>
+        <a href="privacidade.html">Privacidade</a>
+        <a href="termos.html">Termos de uso</a>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>© <span id="year">2025</span> Pathfinder Technologies. Todos os direitos reservados.</span>
+      <span>Feito para quem entrega.</span>
+    </div>
+  </footer>
+
+  <script src="js/Main.js"></script>
+</body>
+</html>

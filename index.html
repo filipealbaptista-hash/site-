@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8" />
+  <!-- Aplica o tema e a acessibilidade guardados antes de a página aparecer (evita "piscar") -->
+  <script>try{var d=document.documentElement;if(localStorage.getItem("tema")==="claro")d.setAttribute("data-tema","claro");var a=JSON.parse(localStorage.getItem("acessibilidade")||"{}");for(var k in a){if(a[k])d.setAttribute("data-a11y-"+k,a[k]===true?"":a[k])}}catch(e){}</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RouteTrack — Rotas e Entregas Otimizadas</title>
+  <meta name="description" content="RouteTrack é a aplicação que planeia rotas e acompanha entregas em tempo real." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/png" href="images/logo.png" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+
+  <!-- BARRA DE NAVEGAÇÃO -->
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark">
+          <img src="images/logo.png" alt="">
+        </span>
+        <div class="brand-texto">
+          <span class="brand-name">Route<span class="accent">Track</span></span>
+          <small class="brand-sub">by Pathfinder Technologies</small>
+        </div>
+      </a>
+      <div class="nav-panel">
+        <nav class="nav">
+          <a href="index.html">Início</a>
+          <a href="#recursos">Funcionalidades</a>
+          <a href="#como-funciona">Como funciona</a>
+          <a href="#planos">Planos</a>
+          <a href="empresa.html">Empresa</a>
+        </nav>
+        <div class="header-actions">
+          <a class="btn btn-ghost" href="contacto.html">Entrar em contacto</a>
+          <a class="btn btn-primary" href="#planos">Testar grátis</a>
+        </div>
+      </div>
+      <button class="nav-toggle" aria-label="Abrir menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- SECÇÃO INICIAL -->
+    <section class="hero">
+      <div class="container hero-inner">
+        <div class="hero-copy">
+          <span class="pill">Planeia. Entrega. Comprova.</span>
+          <h1>A rota mais rápida para <span class="accent">cada entrega</span></h1>
+          <p class="lead">
+            A RouteTrack organiza as entregas do dia, acompanha os teus entregadores
+            e regista o estado de cada entrega, tudo numa só plataforma.
+          </p>
+          <div class="hero-cta">
+            <a class="btn btn-primary btn-lg" href="#download">Começar agora</a>
+            <a class="btn btn-outline btn-lg" href="#como-funciona">Ver como funciona</a>
+          </div>
+          <ul class="hero-stats">
+            <li><strong>-32%</strong><span>km percorridos</span></li>
+            <li><strong>+45%</strong><span>entregas por dia</span></li>
+            <li><strong>99,2%</strong><span>no prazo</span></li>
+          </ul>
+        </div>
+
+        <!-- PAINEL DE CONTROLO -->
+        <div class="hero-mock">
+          <div class="dashboard-preview">
+
+            <div class="dashboard-header">
+              <div class="db-brand">
+                <img src="images/logo.png" alt="">
+                RouteTrack
+              </div>
+              <span class="db-path">/ Visão geral</span>
+              <span class="db-tag">Pré-visualização</span>
+            </div>
+
+            <div class="dashboard-stats">
+              <div class="stat-item">
+                <span class="stat-label">Entregas hoje</span>
+                <strong class="stat-value">24</strong>
+              </div>
+              <div class="stat-item">
+                <span class="stat-label">Em distribuição</span>
+                <strong class="stat-value"><span id="stat-distribuicao">06</span> <span class="dot-live"></span></strong>
+              </div>
+              <div class="stat-item">
+                <span class="stat-label">Concluídas</span>
+                <strong class="stat-value" id="stat-concluidas">18</strong>
+              </div>
+            </div>
+
+            <!-- MAPA SVG ESTILIZADO -->
+            <div class="dashboard-map">
+              <div class="map-location-badge">
+                <span class="dot-live"></span> Lisboa, Portugal
+                <small>38.7101° N, 9.1366° W</small>
+              </div>
+
+              <svg class="map-bg-svg" viewBox="0 0 520 320" xmlns="http://www.w3.org/2000/svg">
+                <!-- Ruas (grelha) -->
+                <line x1="0" y1="80" x2="520" y2="80" class="street"/>
+                <line x1="0" y1="160" x2="520" y2="160" class="street"/>
+                <line x1="0" y1="240" x2="520" y2="240" class="street"/>
+                <line x1="100" y1="0" x2="100" y2="320" class="street"/>
+                <line x1="220" y1="0" x2="220" y2="320" class="street"/>
+                <line x1="340" y1="0" x2="340" y2="320" class="street"/>
+                <line x1="460" y1="0" x2="460" y2="320" class="street"/>
+                <!-- Quarteirões -->
+                <rect x="110" y="90" width="100" height="60" rx="2" class="block"/>
+                <rect x="230" y="90" width="100" height="60" rx="2" class="block"/>
+                <rect x="110" y="170" width="100" height="60" rx="2" class="block"/>
+                <rect x="230" y="170" width="100" height="60" rx="2" class="block"/>
+                <rect x="350" y="90" width="100" height="60" rx="2" class="block"/>
+                <rect x="350" y="170" width="100" height="60" rx="2" class="block"/>
+                <!-- Bairros (posição aproximada entre si) -->
+                <text x="160" y="122" class="zone-label">CHIADO</text>
+                <text x="280" y="122" class="zone-label">ROSSIO</text>
+                <text x="280" y="202" class="zone-label">BAIXA</text>
+                <text x="400" y="202" class="zone-label">ALFAMA</text>
+                <!-- Rota: percorre só as ruas (rota completa a tracejado, troço feito a cheio por cima).
+                     O Main.js anima o entregador ao longo destes pontos. -->
+                <path class="route-line route-line-next" id="rota-restante" d="M 100 160 H 220 V 80 H 340 V 160 H 460 V 80"/>
+                <path class="route-line" id="rota-feita" d="M 100 160 H 220 V 80 H 340 V 160"/>
+                <circle class="route-point route-start" cx="100" cy="160" r="5"/>
+                <circle class="route-point visitada" data-paragem="0" cx="220" cy="80" r="5"/>
+                <circle class="route-point visitada" data-paragem="1" cx="340" cy="160" r="5"/>
+                <circle class="route-point" data-paragem="2" cx="460" cy="80" r="5"/>
+                <g class="active-stop-marker" id="entregador" transform="translate(340, 160)">
+                  <circle cx="0" cy="0" r="14" class="pulse-ring"/>
+                  <circle cx="0" cy="0" r="6" class="active-dot"/>
+                </g>
+              </svg>
+
+              <div class="map-floating-card">
+                <div class="fc-icon"><img src="images/caixa.svg" alt=""></div>
+                <div class="fc-text">
+                  <strong>Próxima entrega</strong>
+                  <span id="proxima-morada">Rua de São Tomé, 7</span>
+                </div>
+                <div class="fc-time" id="proxima-tempo">4 min</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- FUNCIONALIDADES -->
+    <section class="section" id="recursos">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Funcionalidades</span>
+          <h2>Tudo o que a tua operação de entregas precisa</h2>
+          <p class="section-sub">Do registo do pedido à confirmação final, a RouteTrack cobre cada etapa da rota.</p>
+        </div>
+        <div class="publicos">
+
+          <!-- Lado do gestor -->
+          <div class="publico">
+            <div class="publico-head">
+              <span class="publico-tag">Painel web</span>
+              <h3>Para o gestor</h3>
+              <p>Organiza clientes, encomendas e equipa a partir do computador.</p>
+            </div>
+            <div class="publico-cards">
+              <article class="card card-linha card-abre">
+                <div class="icon"><img src="images/caixa.svg" alt=""></div>
+                <div class="card-texto">
+                  <h4>Gestão de encomendas</h4>
+                  <p>Regista e acompanha todas as encomendas associadas a clientes específicos.</p>
+                  <div class="card-detalhe">
+                    <ul>
+                      <li>Estado de cada encomenda: pendente, em rota, entregue ou falhada</li>
+                      <li>Várias encomendas associadas ao mesmo cliente</li>
+                      <li>Pesquisa e filtros por data e por estado</li>
+                    </ul>
+                  </div>
+                  <span class="card-ver">Ver mais</span>
+                </div>
+              </article>
+              <article class="card card-linha card-abre">
+                <div class="icon"><img src="images/clientes.png" alt=""></div>
+                <div class="card-texto">
+                  <h4>Gestão de clientes</h4>
+                  <p>Guarda contactos e moradas. Consulta entregas anteriores sem repetir dados.</p>
+                  <div class="card-detalhe">
+                    <ul>
+                      <li>Pesquisa por nome, morada ou telefone</li>
+                      <li>Histórico de entregas de cada cliente</li>
+                      <li>Notas sobre o cliente (ex.: horário, código do portão)</li>
+                    </ul>
+                  </div>
+                  <span class="card-ver">Ver mais</span>
+                </div>
+              </article>
+              <article class="card card-linha card-abre">
+                <div class="icon"><img src="images/relatorios.png" alt=""></div>
+                <div class="card-texto">
+                  <h4>Relatórios e avaliação</h4>
+                  <p>Resumo diário com entregas feitas, falhadas e taxa de sucesso, e uma pontuação para cada entregador.</p>
+                  <div class="card-detalhe">
+                    <ul>
+                      <li>Resumo criado automaticamente no fim de cada dia</li>
+                      <li>Taxa de sucesso e entregas falhadas por entregador</li>
+                      <li>Pontuação para comparar o desempenho da equipa</li>
+                    </ul>
+                  </div>
+                  <span class="card-ver">Ver mais</span>
+                </div>
+              </article>
+            </div>
+          </div>
+
+          <!-- Lado do entregador -->
+          <div class="publico">
+            <div class="publico-head">
+              <span class="publico-tag">App mobile</span>
+              <h3>Para o entregador</h3>
+              <p>Tudo o que precisa para a rota do dia, no telemóvel.</p>
+            </div>
+            <div class="publico-cards">
+              <article class="card card-linha card-abre">
+                <div class="icon"><img src="images/rota.svg" alt=""></div>
+                <div class="card-texto">
+                  <h4>Rotas otimizadas</h4>
+                  <p>Organiza as paragens na melhor ordem e abre o Google Maps automaticamente com um toque.</p>
+                  <div class="card-detalhe">
+                    <ul>
+                      <li>Ordena as paragens pelo caminho mais curto</li>
+                      <li>Evita voltar atrás na mesma rua</li>
+                      <li>Abre a navegação no Google Maps com um toque</li>
+                    </ul>
+                  </div>
+                  <span class="card-ver">Ver mais</span>
+                </div>
+              </article>
+              <article class="card card-linha card-abre">
+                <div class="icon"><img src="images/gps.png" alt=""></div>
+                <div class="card-texto">
+                  <h4>Localização em tempo real</h4>
+                  <p>O GPS do telemóvel deteta a localização do entregador automaticamente.</p>
+                  <div class="card-detalhe">
+                    <ul>
+                      <li>O gestor vê no mapa onde está cada entregador</li>
+                      <li>A posição atualiza-se sozinha durante a rota</li>
+                      <li>Só é partilhada enquanto há uma rota ativa</li>
+                    </ul>
+                  </div>
+                  <span class="card-ver">Ver mais</span>
+                </div>
+              </article>
+              <article class="card card-linha card-abre">
+                <div class="icon"><img src="images/estado.svg" alt=""></div>
+                <div class="card-texto">
+                  <h4>Estado das entregas</h4>
+                  <p>Marca cada entrega como feita ou falhada e recebe o resumo do dia no fim da rota.</p>
+                  <div class="card-detalhe">
+                    <ul>
+                      <li>Marca como entregue ou falhada com um toque</li>
+                      <li>Indica o motivo quando a entrega falha</li>
+                      <li>Recebe o resumo do dia no fim da rota</li>
+                    </ul>
+                  </div>
+                  <span class="card-ver">Ver mais</span>
+                </div>
+              </article>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- COMO FUNCIONA -->
+    <section class="section section-alt" id="como-funciona">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Como funciona</span>
+          <h2>Do pedido à entrega em 4 passos</h2>
+          <p class="section-sub">O gestor prepara tudo no painel web; o entregador faz o resto na app.</p>
+        </div>
+        <div class="steps-wrap">
+          <!-- Linha que une os passos (o Main.js enche-a ao rolar a página) -->
+          <div class="steps-linha" aria-hidden="true"><span class="steps-progresso"></span></div>
+          <ol class="steps">
+            <li class="step-item">
+              <span class="step-num">1</span>
+              <div class="step">
+                <span class="step-quem gestor">Gestor</span>
+                <h3>Regista clientes e encomendas</h3>
+                <p>O gestor insere os dados dos clientes e associa as encomendas a cada um.</p>
+              </div>
+            </li>
+            <li class="step-item">
+              <span class="step-num">2</span>
+              <div class="step">
+                <span class="step-quem gestor">Gestor</span>
+                <h3>Cria e atribui a rota</h3>
+                <p>O gestor organiza as paragens e atribui a rota ao entregador responsável.</p>
+              </div>
+            </li>
+            <li class="step-item">
+              <span class="step-num">3</span>
+              <div class="step">
+                <span class="step-quem entregador">Entregador</span>
+                <h3>Navega até cada morada</h3>
+                <p>A app deteta a localização automaticamente e abre o Google Maps com todas as moradas.</p>
+              </div>
+            </li>
+            <li class="step-item">
+              <span class="step-num">4</span>
+              <div class="step">
+                <span class="step-quem entregador">Entregador</span>
+                <h3>Atualiza e conclui</h3>
+                <p>O entregador atualiza o estado de cada entrega e no fim recebe o resumo do dia.</p>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- PLANOS -->
+    <section class="section" id="planos">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Planos</span>
+          <h2>Escolhe o plano certo para a tua equipa</h2>
+          <p class="section-sub">Começa grátis e muda de plano quando quiseres. Sem fidelização.</p>
+        </div>
+
+        <!-- Escolha do período (o Main.js troca os preços) -->
+        <div class="faturacao" role="group" aria-label="Período de faturação">
+          <button type="button" class="faturacao-opcao ativo" data-periodo="mensal" aria-pressed="true">Mensal</button>
+          <button type="button" class="faturacao-opcao" data-periodo="anual" aria-pressed="false">
+            Anual <span class="faturacao-desconto">-20%</span>
+          </button>
+        </div>
+
+        <div class="planos">
+          <!-- Grátis -->
+          <article class="plano">
+            <h3>Grátis</h3>
+            <p class="plano-desc">Para experimentar a RouteTrack numa operação pequena.</p>
+            <div class="plano-preco">
+              <span class="plano-valor" data-mensal="0" data-anual="0">0</span>
+              <span class="plano-moeda">€</span>
+              <span class="plano-periodo">/mês</span>
+            </div>
+            <p class="plano-nota">Grátis para sempre</p>
+            <a class="btn btn-outline" href="contacto.html">Começar grátis</a>
+            <ul class="plano-lista">
+              <li>1 gestor e até <strong>2 entregadores</strong></li>
+              <li>Até <strong>50 entregas</strong> por mês</li>
+              <li>Gestão de clientes e encomendas</li>
+              <li>Rotas otimizadas com Google Maps</li>
+            </ul>
+          </article>
+
+          <!-- Pro -->
+          <article class="plano plano-destaque">
+            <span class="plano-selo">Mais escolhido</span>
+            <h3>Pro</h3>
+            <p class="plano-desc">Para equipas que fazem entregas todos os dias.</p>
+            <div class="plano-preco">
+              <span class="plano-valor" data-mensal="29" data-anual="23">29</span>
+              <span class="plano-moeda">€</span>
+              <span class="plano-periodo">/mês</span>
+            </div>
+            <p class="plano-nota" data-nota-mensal="Faturado mensalmente" data-nota-anual="276 € faturados por ano">Faturado mensalmente</p>
+            <a class="btn btn-primary" href="contacto.html">Experimentar 14 dias grátis</a>
+            <ul class="plano-lista">
+              <li>Tudo o que está no <strong>Grátis</strong></li>
+              <li>Até <strong>10 entregadores</strong></li>
+              <li><strong>Entregas ilimitadas</strong></li>
+              <li>Localização em tempo real</li>
+              <li>Relatórios e avaliação dos entregadores</li>
+            </ul>
+          </article>
+
+          <!-- Empresa -->
+          <article class="plano">
+            <h3>Empresa</h3>
+            <p class="plano-desc">Para operações maiores, com várias equipas.</p>
+            <div class="plano-preco">
+              <span class="plano-valor" data-mensal="79" data-anual="63">79</span>
+              <span class="plano-moeda">€</span>
+              <span class="plano-periodo">/mês</span>
+            </div>
+            <p class="plano-nota" data-nota-mensal="Faturado mensalmente" data-nota-anual="756 € faturados por ano">Faturado mensalmente</p>
+            <a class="btn btn-outline" href="contacto.html">Falar connosco</a>
+            <ul class="plano-lista">
+              <li>Tudo o que está no <strong>Pro</strong></li>
+              <li><strong>Entregadores ilimitados</strong></li>
+              <li>Vários gestores na mesma conta</li>
+              <li>Suporte prioritário</li>
+              <li>Ajuda na configuração inicial</li>
+            </ul>
+          </article>
+        </div>
+
+        <p class="planos-rodape">Preços sem IVA. Os planos pagos incluem 14 dias de teste grátis.</p>
+      </div>
+    </section>
+
+<section class="cta" id="download">
+  <div class="container cta-inner">
+    <h2>Pronto para otimizar as tuas entregas?</h2>
+    <p>Fala connosco e pede uma demonstração da RouteTrack.</p>
+    <a class="btn btn-primary btn-lg" href="contacto.html">Pedir demonstração</a>
+  </div>
+</section>
+
+  </main>
+
+  <!-- RODAPÉ -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <a class="brand" href="index.html">
+          <span class="brand-mark">
+            <img src="images/logo.png" alt="">
+          </span>
+          <div class="brand-texto">
+            <span class="brand-name">Route<span class="accent">Track</span></span>
+            <small class="brand-sub">by Pathfinder Technologies</small>
+          </div>
+        </a>
+        <p>Rotas inteligentes para a tua operação de entregas.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Produto</h4>
+        <a href="#recursos">Funcionalidades</a>
+        <a href="#como-funciona">Como funciona</a>
+        <a href="#planos">Planos</a>
+      </div>
+      <div class="footer-col">
+        <h4>Empresa</h4>
+        <a href="empresa.html#sobre-nos">Sobre nós</a>
+        <a href="empresa.html#tecnologia">Tecnologia</a>
+        <a href="empresa.html#contactos">Contactos</a>
+      </div>
+      <div class="footer-col">
+        <h4>Legal</h4>
+        <a href="privacidade.html">Privacidade</a>
+        <a href="termos.html">Termos de uso</a>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>© <span id="year">2025</span> Pathfinder Technologies. Todos os direitos reservados.</span>
+      <span>Feito para quem entrega.</span>
+    </div>
+  </footer>
+
+  <script src="js/Main.js"></script>
+</body>
+</html>
