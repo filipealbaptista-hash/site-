@@ -2,8 +2,8 @@
 <html lang="pt">
 <head>
   <meta charset="UTF-8" />
-  <!-- Aplica o tema e a acessibilidade guardados antes de a página aparecer (evita "piscar") -->
-  <script>try{var d=document.documentElement;if(localStorage.getItem("tema")==="claro")d.setAttribute("data-tema","claro");var a=JSON.parse(localStorage.getItem("acessibilidade")||"{}");for(var k in a){if(a[k])d.setAttribute("data-a11y-"+k,a[k]===true?"":a[k])}}catch(e){}</script>
+  <!-- Aplica a língua, o tema e a acessibilidade guardados antes de a página aparecer (evita "piscar") -->
+  <script>try{var d=document.documentElement;var l=localStorage.getItem("idioma");if(l&&l!=="pt"){d.lang=l;d.classList.add("i18n-pendente");setTimeout(function(){d.classList.remove("i18n-pendente")},1500)}if(localStorage.getItem("tema")==="claro")d.setAttribute("data-tema","claro");var a=JSON.parse(localStorage.getItem("acessibilidade")||"{}");for(var k in a){if(a[k])d.setAttribute("data-a11y-"+k,a[k]===true?"":a[k])}}catch(e){}</script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>RouteTrack — Rotas e Entregas Otimizadas</title>
   <meta name="description" content="RouteTrack é a aplicação que planeia rotas e acompanha entregas em tempo real." />
@@ -52,7 +52,6 @@
     <section class="hero">
       <div class="container hero-inner">
         <div class="hero-copy">
-          <span class="pill">Planeia. Entrega. Comprova.</span>
           <h1>A rota mais rápida para <span class="accent">cada entrega</span></h1>
           <p class="lead">
             A RouteTrack organiza as entregas do dia, acompanha os teus entregadores
@@ -69,18 +68,198 @@
           </ul>
         </div>
 
-        <!-- PAINEL DE CONTROLO -->
+        <!-- PAINEL DE CONTROLO, dentro de um portátil desenhado em CSS -->
         <div class="hero-mock">
-          <div class="dashboard-preview">
+          <div class="portatil">
+          <div class="portatil-ecra">
+          <span class="portatil-notch" aria-hidden="true"><i></i></span>
+
+          <!-- "SISTEMA" DO PORTÁTIL (Main.js, secção 7c):
+               desligado → a ligar → ambiente de trabalho → abrir a app RouteTrack -->
+          <div class="pc-so">
+            <!-- 1. Ecrã desligado -->
+            <div class="pc-desligado" data-pc-ecra="desligado">
+              <svg class="pc-desligado-icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v8"/><path d="M6.6 6.6a8 8 0 1 0 10.8 0"/></svg>
+              <p>Carrega no botão de ligar, no canto do teclado</p>
+              <!-- seta a apontar para o botão no teclado -->
+              <svg class="pc-seta" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 9v8H9"/></svg>
+            </div>
+
+            <!-- 2. A ligar -->
+            <div class="pc-arranque" data-pc-ecra="arranque" aria-hidden="true">
+              <img src="images/logo.png" alt="">
+              <span class="pc-barra"><i></i></span>
+            </div>
+
+            <!-- 3. Ambiente de trabalho com os ícones das aplicações -->
+            <div class="pc-ambiente" data-pc-ecra="ambiente">
+              <div class="pc-icones">
+                <button type="button" class="pc-app pc-app-rt" data-app="routetrack">
+                  <span class="pc-icone"><img src="images/logo.png" alt=""></span>
+                  <span class="pc-nome">RouteTrack</span>
+                </button>
+                <button type="button" class="pc-app" data-app="navegador">
+                  <span class="pc-icone pc-i-azul"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/></svg></span>
+                  <span class="pc-nome">Navegador</span>
+                </button>
+                <button type="button" class="pc-app" data-app="mensagens">
+                  <span class="pc-icone pc-i-verde"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4V5z"/></svg></span>
+                  <span class="pc-nome">Mensagens</span>
+                </button>
+                <button type="button" class="pc-app" data-app="ficheiros">
+                  <span class="pc-icone pc-i-amarelo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h7l2 2h9v11H3V6z"/></svg></span>
+                  <span class="pc-nome">Ficheiros</span>
+                </button>
+                <button type="button" class="pc-app" data-app="calendario">
+                  <span class="pc-icone pc-i-roxo"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span>
+                  <span class="pc-nome">Calendário</span>
+                </button>
+                <button type="button" class="pc-app" data-app="definicoes">
+                  <span class="pc-icone pc-i-cinza"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg></span>
+                  <span class="pc-nome">Definições</span>
+                </button>
+              </div>
+
+              <p class="pc-dica">Clica na RouteTrack para abrir a aplicação</p>
+
+              <!-- JANELAS das outras aplicações (pequenas, só para experimentar) -->
+              <div class="pc-janela" data-janela="navegador" role="dialog" aria-label="Navegador" hidden>
+                <div class="pc-janela-topo">
+                  <span class="pc-janela-titulo">Navegador</span>
+                  <button type="button" class="pc-janela-fechar" aria-label="Fechar a janela"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+                </div>
+                <div class="pc-janela-corpo">
+                  <div class="pj-endereco">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+                    <span class="pj-url">routetrack.pt</span>
+                    <button type="button" class="pj-recarregar" aria-label="Recarregar a página"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.7M20 4v5h-5"/></svg></button>
+                  </div>
+                  <div class="pj-site">
+                    <img src="images/logo.png" alt="">
+                    <strong>RouteTrack</strong>
+                    <span>Estás neste momento no site da RouteTrack.</span>
+                    <span class="pj-visitas-linha"><span>Visitas hoje:</span> <b class="pj-visitas">128</b></span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="pc-janela" data-janela="mensagens" role="dialog" aria-label="Mensagens" hidden>
+                <div class="pc-janela-topo">
+                  <span class="pc-janela-titulo">Mensagens</span>
+                  <button type="button" class="pc-janela-fechar" aria-label="Fechar a janela"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+                </div>
+                <div class="pc-janela-corpo pj-chat">
+                  <div class="pj-msgs">
+                    <p class="pj-msg"><b>João Silva</b><span>Já entreguei a encomenda na Rua Augusta.</span></p>
+                    <p class="pj-msg"><b>Ana Costa</b><span>Há trânsito na Baixa, vou chegar 5 minutos atrasada.</span></p>
+                    <p class="pj-msg eu"><span>Obrigado, já avisei o cliente.</span></p>
+                  </div>
+                  <form class="pj-escrever">
+                    <input type="text" maxlength="80" placeholder="Escreve uma mensagem…" aria-label="Escreve uma mensagem…">
+                    <button type="submit" aria-label="Enviar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12 20 4l-6 16-3-7-7-1z"/></svg></button>
+                  </form>
+                </div>
+              </div>
+
+              <div class="pc-janela" data-janela="ficheiros" role="dialog" aria-label="Ficheiros" hidden>
+                <div class="pc-janela-topo">
+                  <span class="pc-janela-titulo">Ficheiros</span>
+                  <button type="button" class="pc-janela-fechar" aria-label="Fechar a janela"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+                </div>
+                <div class="pc-janela-corpo">
+                  <ul class="pj-ficheiros">
+                    <li><button type="button"><i class="pj-f-pasta"></i><span>Fotos das entregas</span></button></li>
+                    <li><button type="button"><i class="pj-f-pdf">PDF</i><span>Rotas_da_semana.pdf</span></button></li>
+                    <li><button type="button"><i class="pj-f-xls">XLS</i><span>Relatorio_mensal.xlsx</span></button></li>
+                    <li><button type="button"><i class="pj-f-csv">CSV</i><span>Clientes.csv</span></button></li>
+                  </ul>
+                </div>
+              </div>
+
+              <div class="pc-janela" data-janela="calendario" role="dialog" aria-label="Calendário" hidden>
+                <div class="pc-janela-topo">
+                  <span class="pc-janela-titulo">Calendário</span>
+                  <button type="button" class="pc-janela-fechar" aria-label="Fechar a janela"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+                </div>
+                <div class="pc-janela-corpo">
+                  <p class="pj-hoje"><span>Hoje</span> <b class="pj-data"></b></p>
+                  <ul class="pj-eventos">
+                    <li><button type="button"><b>09:00</b><span>Reunião com a equipa</span></button></li>
+                    <li><button type="button"><b>11:30</b><span>Recolha no armazém</span></button></li>
+                    <li><button type="button"><b>16:00</b><span>Entrega prioritária</span></button></li>
+                  </ul>
+                  <p class="pj-nota">Clica num evento para o marcar como feito.</p>
+                </div>
+              </div>
+
+              <div class="pc-janela" data-janela="definicoes" role="dialog" aria-label="Definições" hidden>
+                <div class="pc-janela-topo">
+                  <span class="pc-janela-titulo">Definições</span>
+                  <button type="button" class="pc-janela-fechar" aria-label="Fechar a janela"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+                </div>
+                <div class="pc-janela-corpo pj-definicoes">
+                  <label class="pj-linha"><span>Brilho</span><input type="range" class="pj-brilho" min="40" max="100" value="100" aria-label="Brilho"></label>
+                  <div class="pj-linha"><span>Luz noturna</span><button type="button" class="pj-interruptor" role="switch" aria-checked="false" aria-label="Luz noturna"><i></i></button></div>
+                  <div class="pj-linha"><span>Fundo</span>
+                    <span class="pj-fundos">
+                      <button type="button" class="ativo" data-fundo="vermelho" aria-label="Vermelho"></button>
+                      <button type="button" data-fundo="azul" aria-label="Azul"></button>
+                      <button type="button" data-fundo="verde" aria-label="Verde"></button>
+                    </span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Barra de tarefas -->
+              <div class="pc-barra-tarefas">
+                <span class="pc-sistema"><img src="images/logo.png" alt="">Pathfinder OS</span>
+                <span class="pc-hora">09:41</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="dashboard-preview app-demo">
 
             <div class="dashboard-header">
               <div class="db-brand">
                 <img src="images/logo.png" alt="">
                 RouteTrack
               </div>
-              <span class="db-path">/ Visão geral</span>
-              <span class="db-tag">Pré-visualização</span>
+              <!-- o caminho muda conforme o separador escolhido (Main.js) -->
+              <span class="db-path">/ <span data-caminho="mapa">Visão geral</span><span data-caminho="entregas" hidden>Entregas</span><span data-caminho="equipa" hidden>Equipa</span><span data-caminho="relatorios" hidden>Relatórios</span></span>
+              <span class="db-tag">Demonstração</span>
+              <!-- fecha a aplicação e volta ao ambiente de trabalho -->
+              <button type="button" class="app-fechar" aria-label="Fechar a aplicação" title="Fechar a aplicação">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+              </button>
             </div>
+
+            <div class="app-corpo">
+
+            <!-- MENU DA APLICAÇÃO: cada botão mostra um ecrã diferente -->
+            <div class="app-menu" role="tablist" aria-label="Menu da aplicação">
+              <button type="button" class="app-tab ativo" role="tab" aria-selected="true" data-ecra="mapa">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/></svg>
+                <span>Mapa</span>
+              </button>
+              <button type="button" class="app-tab" role="tab" aria-selected="false" data-ecra="entregas">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 8 12 3 3 8v8l9 5 9-5V8z"/><path d="m3 8 9 5 9-5M12 13v8"/></svg>
+                <span>Entregas</span>
+              </button>
+              <button type="button" class="app-tab" role="tab" aria-selected="false" data-ecra="equipa">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.8c1.8.7 3 2.4 3.5 5.2"/></svg>
+                <span>Equipa</span>
+              </button>
+              <button type="button" class="app-tab" role="tab" aria-selected="false" data-ecra="relatorios">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20v-8M11 20V5M17 20v-5M3 20h18"/></svg>
+                <span>Relatórios</span>
+              </button>
+            </div>
+
+            <div class="app-ecras">
+
+            <!-- ECRÃ 1: MAPA (simulação ao vivo) -->
+            <div class="app-ecra ativo" data-ecra="mapa" role="tabpanel">
 
             <div class="dashboard-stats">
               <div class="stat-item">
@@ -104,7 +283,7 @@
                 <small>38.7101° N, 9.1366° W</small>
               </div>
 
-              <svg class="map-bg-svg" viewBox="0 0 520 320" xmlns="http://www.w3.org/2000/svg">
+              <svg class="map-bg-svg" viewBox="0 0 520 320" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
                 <!-- Ruas (grelha) -->
                 <line x1="0" y1="80" x2="520" y2="80" class="street"/>
                 <line x1="0" y1="160" x2="520" y2="160" class="street"/>
@@ -148,7 +327,148 @@
                 <div class="fc-time" id="proxima-tempo">4 min</div>
               </div>
             </div>
+            </div><!-- /ecrã mapa -->
+
+            <!-- ECRÃ 2: ENTREGAS (clicar numa entrega marca-a como entregue) -->
+            <div class="app-ecra app-entregas" data-ecra="entregas" role="tabpanel">
+              <!-- PESQUISA: procura por morada, cliente, entregador ou n.º; "Urgentes" mostra as mais apertadas primeiro (Main.js) -->
+              <div class="app-pesquisa">
+                <label class="app-procurar">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+                  <input type="search" placeholder="Morada, cliente ou n.º" aria-label="Procurar por morada, cliente ou n.º" autocomplete="off">
+                </label>
+                <button type="button" class="app-chip app-urgentes" aria-pressed="false">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8z"/></svg><span>Urgentes</span>
+                </button>
+              </div>
+              <div class="app-topo">
+                <div class="app-filtros">
+                  <button type="button" class="app-chip ativo" data-filtro="todas">Todas</button>
+                  <button type="button" class="app-chip" data-filtro="pendentes">Por entregar</button>
+                  <button type="button" class="app-chip" data-filtro="entregues">Entregues</button>
+                </div>
+                <span class="app-contador"><b id="app-n-entregues">2</b>/6</span>
+              </div>
+              <!-- data-prazo = minutos que faltam para o fim do prazo; data-prioridade="alta" = cliente pediu urgência -->
+              <ul class="app-lista">
+                <li><button type="button" class="app-entrega" data-estado="entregue" data-inicial="entregue">
+                  <span class="ae-id">#1042</span>
+                  <span class="ae-info"><strong>Rua Augusta, 88</strong><small><span>João Silva</span><span class="ae-prazo"></span><em class="ae-urgente">Urgente</em></small></span>
+                  <span class="ae-estado"><span class="e-entregue">Entregue</span><span class="e-rota">Em rota</span><span class="e-pendente">Por entregar</span></span>
+                </button></li>
+                <li><button type="button" class="app-entrega" data-estado="rota" data-inicial="rota" data-prazo="15" data-prioridade="alta">
+                  <span class="ae-id">#1043</span>
+                  <span class="ae-info"><strong>Rua Garrett, 12</strong><small><span>Ana Costa</span><span class="ae-prazo"></span><em class="ae-urgente">Urgente</em></small></span>
+                  <span class="ae-estado"><span class="e-entregue">Entregue</span><span class="e-rota">Em rota</span><span class="e-pendente">Por entregar</span></span>
+                </button></li>
+                <li><button type="button" class="app-entrega" data-estado="pendente" data-inicial="pendente" data-prazo="50">
+                  <span class="ae-id">#1044</span>
+                  <span class="ae-info"><strong>Largo do Chiado, 3</strong><small><span>Ana Costa</span><span class="ae-prazo"></span><em class="ae-urgente">Urgente</em></small></span>
+                  <span class="ae-estado"><span class="e-entregue">Entregue</span><span class="e-rota">Em rota</span><span class="e-pendente">Por entregar</span></span>
+                </button></li>
+                <li><button type="button" class="app-entrega" data-estado="rota" data-inicial="rota" data-prazo="25">
+                  <span class="ae-id">#1045</span>
+                  <span class="ae-info"><strong>Rua da Prata, 140</strong><small><span>Rui Matos</span><span class="ae-prazo"></span><em class="ae-urgente">Urgente</em></small></span>
+                  <span class="ae-estado"><span class="e-entregue">Entregue</span><span class="e-rota">Em rota</span><span class="e-pendente">Por entregar</span></span>
+                </button></li>
+                <li><button type="button" class="app-entrega" data-estado="pendente" data-inicial="pendente" data-prazo="120" data-prioridade="alta">
+                  <span class="ae-id">#1046</span>
+                  <span class="ae-info"><strong>Calçada do Combro, 27</strong><small><span>Marta Lopes</span><span class="ae-prazo"></span><em class="ae-urgente">Urgente</em></small></span>
+                  <span class="ae-estado"><span class="e-entregue">Entregue</span><span class="e-rota">Em rota</span><span class="e-pendente">Por entregar</span></span>
+                </button></li>
+                <li><button type="button" class="app-entrega" data-estado="entregue" data-inicial="entregue">
+                  <span class="ae-id">#1047</span>
+                  <span class="ae-info"><strong>Rua do Ouro, 55</strong><small><span>João Silva</span><span class="ae-prazo"></span><em class="ae-urgente">Urgente</em></small></span>
+                  <span class="ae-estado"><span class="e-entregue">Entregue</span><span class="e-rota">Em rota</span><span class="e-pendente">Por entregar</span></span>
+                </button></li>
+              </ul>
+              <p class="app-sem-resultados" hidden>Nenhuma entrega encontrada.</p>
+              <p class="app-dica">Clica numa entrega para a marcar como entregue.</p>
+            </div>
+
+            <!-- ECRÃ 3: EQUIPA (botão de mensagem mostra um aviso) -->
+            <div class="app-ecra app-equipa" data-ecra="equipa" role="tabpanel">
+              <ul class="app-lista">
+                <li class="app-pessoa">
+                  <span class="ap-avatar">JS</span>
+                  <span class="ap-info"><strong>João Silva</strong><small class="ap-estado em-rota"><span>Em rota</span></small></span>
+                  <span class="ap-progresso"><span class="ap-barra"><i style="width: 62%"></i></span><small>5/8</small></span>
+                  <button type="button" class="ap-msg" data-nome="João Silva" aria-label="Enviar mensagem"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 0 1-11.6 7.1L4 20l1-4.2A8 8 0 1 1 20 12z"/></svg></button>
+                </li>
+                <li class="app-pessoa">
+                  <span class="ap-avatar">AC</span>
+                  <span class="ap-info"><strong>Ana Costa</strong><small class="ap-estado em-rota"><span>Em rota</span></small></span>
+                  <span class="ap-progresso"><span class="ap-barra"><i style="width: 43%"></i></span><small>3/7</small></span>
+                  <button type="button" class="ap-msg" data-nome="Ana Costa" aria-label="Enviar mensagem"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 0 1-11.6 7.1L4 20l1-4.2A8 8 0 1 1 20 12z"/></svg></button>
+                </li>
+                <li class="app-pessoa">
+                  <span class="ap-avatar">RM</span>
+                  <span class="ap-info"><strong>Rui Matos</strong><small class="ap-estado em-pausa"><span>Em pausa</span></small></span>
+                  <span class="ap-progresso"><span class="ap-barra"><i style="width: 67%"></i></span><small>4/6</small></span>
+                  <button type="button" class="ap-msg" data-nome="Rui Matos" aria-label="Enviar mensagem"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 0 1-11.6 7.1L4 20l1-4.2A8 8 0 1 1 20 12z"/></svg></button>
+                </li>
+                <li class="app-pessoa">
+                  <span class="ap-avatar">ML</span>
+                  <span class="ap-info"><strong>Marta Lopes</strong><small class="ap-estado disponivel"><span>Disponível</span></small></span>
+                  <span class="ap-progresso"><span class="ap-barra"><i style="width: 0%"></i></span><small>0/5</small></span>
+                  <button type="button" class="ap-msg" data-nome="Marta Lopes" aria-label="Enviar mensagem"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 0 1-11.6 7.1L4 20l1-4.2A8 8 0 1 1 20 12z"/></svg></button>
+                </li>
+              </ul>
+              <div class="app-aviso" role="status"><span>Mensagem enviada a</span> <b class="app-aviso-nome"></b> ✓</div>
+            </div>
+
+            <!-- ECRÃ 4: RELATÓRIOS (Semana / Mês) -->
+            <div class="app-ecra app-relatorios" data-ecra="relatorios" role="tabpanel">
+              <div class="app-topo">
+                <div class="app-filtros">
+                  <button type="button" class="app-chip ativo" data-periodo="semana">Semana</button>
+                  <button type="button" class="app-chip" data-periodo="mes">Mês</button>
+                </div>
+              </div>
+              <div class="app-kpis">
+                <div><small>Entregas</small><strong data-semana="168" data-mes="688">168</strong></div>
+                <div><small>Taxa de sucesso</small><strong data-semana="98%" data-mes="97%">98%</strong></div>
+                <div><small>Tempo médio</small><strong data-semana="22 min" data-mes="24 min">22 min</strong></div>
+              </div>
+              <div class="app-grafico">
+                <div class="ag-barras ag-semana mostrar">
+                  <div class="ag-col"><span class="ag-barra" style="--v: .62" data-valor="26"></span><small>Seg</small></div>
+                  <div class="ag-col"><span class="ag-barra" style="--v: .74" data-valor="31"></span><small>Ter</small></div>
+                  <div class="ag-col"><span class="ag-barra" style="--v: .55" data-valor="23"></span><small>Qua</small></div>
+                  <div class="ag-col"><span class="ag-barra" style="--v: .86" data-valor="36"></span><small>Qui</small></div>
+                  <div class="ag-col"><span class="ag-barra" style="--v: 1" data-valor="42"></span><small>Sex</small></div>
+                  <div class="ag-col"><span class="ag-barra" style="--v: .17" data-valor="7"></span><small>Sáb</small></div>
+                  <div class="ag-col"><span class="ag-barra" style="--v: .07" data-valor="3"></span><small>Dom</small></div>
+                </div>
+                <div class="ag-barras ag-mes">
+                  <div class="ag-col"><span class="ag-barra" style="--v: .84" data-valor="164"></span><small>Sem. 1</small></div>
+                  <div class="ag-col"><span class="ag-barra" style="--v: .93" data-valor="181"></span><small>Sem. 2</small></div>
+                  <div class="ag-col"><span class="ag-barra" style="--v: .76" data-valor="148"></span><small>Sem. 3</small></div>
+                  <div class="ag-col"><span class="ag-barra" style="--v: 1" data-valor="195"></span><small>Sem. 4</small></div>
+                </div>
+              </div>
+            </div>
+
+            </div><!-- /app-ecras -->
+            </div><!-- /app-corpo -->
+          </div><!-- /dashboard-preview -->
+          </div><!-- /portatil-ecra -->
+          <!-- Base do portátil (teclado e trackpad), deitada em perspetiva -->
+          <div class="portatil-base">
+            <div class="portatil-deck">
+              <span class="pd-colunas pd-esq"></span>
+              <span class="pd-colunas pd-dir"></span>
+              <span class="pd-teclado"><i class="pd-espaco"></i></span>
+              <!-- Botão de ligar/desligar, no canto de cima do teclado (Main.js, secção 7c) -->
+              <button type="button" class="pd-energia" aria-label="Ligar o portátil">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v8"/><path d="M6.6 6.6a8 8 0 1 0 10.8 0"/></svg>
+                <i class="pd-led"></i>
+              </button>
+              <span class="pd-trackpad"></span>
+              <span class="pd-frente"><i></i></span>
+            </div>
           </div>
+          </div><!-- /portatil -->
         </div>
 
       </div>
@@ -342,7 +662,7 @@
         <div class="faturacao" role="group" aria-label="Período de faturação">
           <button type="button" class="faturacao-opcao ativo" data-periodo="mensal" aria-pressed="true">Mensal</button>
           <button type="button" class="faturacao-opcao" data-periodo="anual" aria-pressed="false">
-            Anual <span class="faturacao-desconto">-20%</span>
+            Anual
           </button>
         </div>
 
@@ -372,11 +692,11 @@
             <h3>Pro</h3>
             <p class="plano-desc">Para equipas que fazem entregas todos os dias.</p>
             <div class="plano-preco">
-              <span class="plano-valor" data-mensal="29" data-anual="23">29</span>
+              <span class="plano-valor" data-mensal="119" data-anual="1190">119</span>
               <span class="plano-moeda">€</span>
-              <span class="plano-periodo">/mês</span>
+              <span class="plano-periodo" data-alterna>/mês</span>
             </div>
-            <p class="plano-nota" data-nota-mensal="Faturado mensalmente" data-nota-anual="276 € faturados por ano">Faturado mensalmente</p>
+            <p class="plano-nota" data-nota-mensal="Faturado mensalmente" data-nota-anual="Faturado anualmente">Faturado mensalmente</p>
             <a class="btn btn-primary" href="contacto.html">Experimentar 14 dias grátis</a>
             <ul class="plano-lista">
               <li>Tudo o que está no <strong>Grátis</strong></li>
@@ -389,14 +709,14 @@
 
           <!-- Empresa -->
           <article class="plano">
-            <h3>Empresa</h3>
+            <h3 data-chave="Plano Empresa">Empresa</h3>
             <p class="plano-desc">Para operações maiores, com várias equipas.</p>
             <div class="plano-preco">
-              <span class="plano-valor" data-mensal="79" data-anual="63">79</span>
+              <span class="plano-valor" data-mensal="239" data-anual="2390">239</span>
               <span class="plano-moeda">€</span>
-              <span class="plano-periodo">/mês</span>
+              <span class="plano-periodo" data-alterna>/mês</span>
             </div>
-            <p class="plano-nota" data-nota-mensal="Faturado mensalmente" data-nota-anual="756 € faturados por ano">Faturado mensalmente</p>
+            <p class="plano-nota" data-nota-mensal="Faturado mensalmente" data-nota-anual="Faturado anualmente">Faturado mensalmente</p>
             <a class="btn btn-outline" href="contacto.html">Falar connosco</a>
             <ul class="plano-lista">
               <li>Tudo o que está no <strong>Pro</strong></li>
@@ -446,7 +766,6 @@
       <div class="footer-col">
         <h4>Empresa</h4>
         <a href="empresa.html#sobre-nos">Sobre nós</a>
-        <a href="empresa.html#tecnologia">Tecnologia</a>
         <a href="empresa.html#contactos">Contactos</a>
       </div>
       <div class="footer-col">
@@ -456,11 +775,15 @@
       </div>
     </div>
     <div class="container footer-bottom">
-      <span>© <span id="year">2025</span> Pathfinder Technologies. Todos os direitos reservados.</span>
+      <span>© <span id="year">2025</span> Pathfinder Technologies. <span>Todos os direitos reservados.</span></span>
       <span>Feito para quem entrega.</span>
     </div>
   </footer>
 
+  <script src="js/traducoes.js"></script>
+  <script src="js/traducoes-legal.js"></script>
   <script src="js/Main.js"></script>
+  <script src="js/bot-respostas.js"></script>
+  <script src="js/bot.js"></script>
 </body>
 </html>

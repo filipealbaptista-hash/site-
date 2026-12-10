@@ -2,8 +2,8 @@
 <html lang="pt">
 <head>
   <meta charset="UTF-8" />
-  <!-- Aplica o tema e a acessibilidade guardados antes de a página aparecer (evita "piscar") -->
-  <script>try{var d=document.documentElement;if(localStorage.getItem("tema")==="claro")d.setAttribute("data-tema","claro");var a=JSON.parse(localStorage.getItem("acessibilidade")||"{}");for(var k in a){if(a[k])d.setAttribute("data-a11y-"+k,a[k]===true?"":a[k])}}catch(e){}</script>
+  <!-- Aplica a língua, o tema e a acessibilidade guardados antes de a página aparecer (evita "piscar") -->
+  <script>try{var d=document.documentElement;var l=localStorage.getItem("idioma");if(l&&l!=="pt"){d.lang=l;d.classList.add("i18n-pendente");setTimeout(function(){d.classList.remove("i18n-pendente")},1500)}if(localStorage.getItem("tema")==="claro")d.setAttribute("data-tema","claro");var a=JSON.parse(localStorage.getItem("acessibilidade")||"{}");for(var k in a){if(a[k])d.setAttribute("data-a11y-"+k,a[k]===true?"":a[k])}}catch(e){}</script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Entrar em contacto — RouteTrack</title>
   <meta name="description" content="Envia uma mensagem à equipa da RouteTrack ou pede uma demonstração." />
@@ -80,6 +80,10 @@
     </div>
   </main>
 
+  <script src="js/traducoes.js"></script>
+  <script src="js/traducoes-legal.js"></script>
   <script src="js/Main.js"></script>
+  <script src="js/bot-respostas.js"></script>
+  <script src="js/bot.js"></script>
 </body>
 </html>

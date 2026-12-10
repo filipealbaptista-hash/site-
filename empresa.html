@@ -2,8 +2,8 @@
 <html lang="pt">
 <head>
   <meta charset="UTF-8" />
-  <!-- Aplica o tema e a acessibilidade guardados antes de a página aparecer (evita "piscar") -->
-  <script>try{var d=document.documentElement;if(localStorage.getItem("tema")==="claro")d.setAttribute("data-tema","claro");var a=JSON.parse(localStorage.getItem("acessibilidade")||"{}");for(var k in a){if(a[k])d.setAttribute("data-a11y-"+k,a[k]===true?"":a[k])}}catch(e){}</script>
+  <!-- Aplica a língua, o tema e a acessibilidade guardados antes de a página aparecer (evita "piscar") -->
+  <script>try{var d=document.documentElement;var l=localStorage.getItem("idioma");if(l&&l!=="pt"){d.lang=l;d.classList.add("i18n-pendente");setTimeout(function(){d.classList.remove("i18n-pendente")},1500)}if(localStorage.getItem("tema")==="claro")d.setAttribute("data-tema","claro");var a=JSON.parse(localStorage.getItem("acessibilidade")||"{}");for(var k in a){if(a[k])d.setAttribute("data-a11y-"+k,a[k]===true?"":a[k])}}catch(e){}</script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Empresa — Pathfinder Technologies</title>
   <meta name="description" content="Conhece a Pathfinder Technologies, a empresa portuguesa por trás da RouteTrack." />
@@ -135,57 +135,8 @@
       </div>
     </section>
 
-    <!-- TECNOLOGIA -->
-    <section class="section" id="tecnologia">
-      <div class="container">
-        <div class="section-head">
-          <span class="eyebrow">Tecnologia</span>
-          <h2>A tecnologia por trás da RouteTrack</h2>
-          <p class="section-sub">Tecnologias escolhidas para serem simples, fiáveis e sem custos desnecessários.</p>
-        </div>
-
-        <!-- Diagrama: Painel (gestor) ⇄ Firebase ⇄ App (entregador) -->
-        <div class="arquitetura">
-          <article class="card tec-no">
-            <div class="icon"><img src="images/web.png" alt=""></div>
-            <span class="step-quem gestor">Painel web · Gestor</span>
-            <h3>React</h3>
-            <p>Painel web para o gestor, acessível em qualquer browser.</p>
-          </article>
-
-          <div class="tec-ligacao" aria-hidden="true">
-            <span class="tec-ponto"></span>
-            <span class="tec-ponto volta"></span>
-          </div>
-
-          <article class="card tec-no tec-centro">
-            <div class="icon"><img src="images/base-dados.png" alt=""></div>
-            <span class="step-quem tempo-real">Tempo real</span>
-            <h3>Firebase</h3>
-            <p>Base de dados em tempo real que sincroniza o gestor e o entregador.</p>
-          </article>
-
-          <div class="tec-ligacao" aria-hidden="true">
-            <span class="tec-ponto"></span>
-            <span class="tec-ponto volta"></span>
-          </div>
-
-          <article class="card tec-no">
-            <div class="icon"><img src="images/app.svg" alt=""></div>
-            <span class="step-quem entregador">App mobile · Entregador</span>
-            <h3>Flutter</h3>
-            <p>App para Android e iOS com uma única base de código.</p>
-          </article>
-        </div>
-
-        <p class="tec-nota">
-          Quando o entregador marca uma entrega como feita, o gestor vê a mudança no painel no mesmo instante.
-        </p>
-      </div>
-    </section>
-
     <!-- CONTACTOS -->
-    <section class="section section-alt" id="contactos">
+    <section class="section" id="contactos">
       <div class="container">
         <div class="section-head">
           <span class="eyebrow">Contactos</span>
@@ -256,7 +207,6 @@
       <div class="footer-col">
         <h4>Empresa</h4>
         <a href="empresa.html#sobre-nos">Sobre nós</a>
-        <a href="#tecnologia">Tecnologia</a>
         <a href="empresa.html#contactos">Contactos</a>
       </div>
       <div class="footer-col">
@@ -266,11 +216,15 @@
       </div>
     </div>
     <div class="container footer-bottom">
-      <span>© <span id="year">2025</span> Pathfinder Technologies. Todos os direitos reservados.</span>
+      <span>© <span id="year">2025</span> Pathfinder Technologies. <span>Todos os direitos reservados.</span></span>
       <span>Feito para quem entrega.</span>
     </div>
   </footer>
 
+  <script src="js/traducoes.js"></script>
+  <script src="js/traducoes-legal.js"></script>
   <script src="js/Main.js"></script>
+  <script src="js/bot-respostas.js"></script>
+  <script src="js/bot.js"></script>
 </body>
 </html>

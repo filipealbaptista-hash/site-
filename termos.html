@@ -2,8 +2,8 @@
 <html lang="pt">
 <head>
   <meta charset="UTF-8" />
-  <!-- Aplica o tema e a acessibilidade guardados antes de a página aparecer (evita "piscar") -->
-  <script>try{var d=document.documentElement;if(localStorage.getItem("tema")==="claro")d.setAttribute("data-tema","claro");var a=JSON.parse(localStorage.getItem("acessibilidade")||"{}");for(var k in a){if(a[k])d.setAttribute("data-a11y-"+k,a[k]===true?"":a[k])}}catch(e){}</script>
+  <!-- Aplica a língua, o tema e a acessibilidade guardados antes de a página aparecer (evita "piscar") -->
+  <script>try{var d=document.documentElement;var l=localStorage.getItem("idioma");if(l&&l!=="pt"){d.lang=l;d.classList.add("i18n-pendente");setTimeout(function(){d.classList.remove("i18n-pendente")},1500)}if(localStorage.getItem("tema")==="claro")d.setAttribute("data-tema","claro");var a=JSON.parse(localStorage.getItem("acessibilidade")||"{}");for(var k in a){if(a[k])d.setAttribute("data-a11y-"+k,a[k]===true?"":a[k])}}catch(e){}</script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Termos de Uso — RouteTrack</title>
   <meta name="description" content="Condições de utilização do site, da aplicação mobile e do painel web da RouteTrack." />
@@ -204,7 +204,6 @@
       <div class="footer-col">
         <h4>Empresa</h4>
         <a href="empresa.html#sobre-nos">Sobre nós</a>
-        <a href="empresa.html#tecnologia">Tecnologia</a>
         <a href="empresa.html#contactos">Contactos</a>
       </div>
       <div class="footer-col">
@@ -214,11 +213,15 @@
       </div>
     </div>
     <div class="container footer-bottom">
-      <span>© <span id="year">2025</span> Pathfinder Technologies. Todos os direitos reservados.</span>
+      <span>© <span id="year">2025</span> Pathfinder Technologies. <span>Todos os direitos reservados.</span></span>
       <span>Feito para quem entrega.</span>
     </div>
   </footer>
 
+  <script src="js/traducoes.js"></script>
+  <script src="js/traducoes-legal.js"></script>
   <script src="js/Main.js"></script>
+  <script src="js/bot-respostas.js"></script>
+  <script src="js/bot.js"></script>
 </body>
 </html>
