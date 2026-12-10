@@ -8,6 +8,46 @@
     window.matchMedia("(prefers-reduced-motion: reduce)").matches) ||
     document.documentElement.hasAttribute("data-a11y-pausa");
 
+  /* ---------------------------------------------------------
+     Línguas: base usada por todo o ficheiro.
+     t("texto em português") devolve o texto na língua atual.
+     As traduções estão em js/traducoes.js e js/traducoes-legal.js,
+     uma linha por frase: [pt, en, es, fr, ru]. (Ver secção 15.)
+     --------------------------------------------------------- */
+  var IDIOMAS = window.TRADUCOES_IDIOMAS || ["pt"];
+  var DIC = {};            // DIC.es.get("texto pt") -> "texto em espanhol"
+  var DIC_PT = new Map();  // texto em qualquer língua -> texto pt (para voltar atrás)
+
+  IDIOMAS.forEach(function (codigo) { DIC[codigo] = new Map(); });
+  (window.TRADUCOES_LINHAS || []).forEach(function (linha) {
+    var pt = linha[0];
+    IDIOMAS.forEach(function (codigo, i) {
+      if (i === 0 || !linha[i]) return;
+      DIC[codigo].set(pt, linha[i]);
+      DIC_PT.set(linha[i], pt);
+    });
+  });
+
+  var idiomaGuardado = document.documentElement.lang;
+  var idiomaAtual = IDIOMAS.indexOf(idiomaGuardado) > 0 ? idiomaGuardado : "pt";
+  var aoMudarIdioma = []; // funções a correr quando a língua muda
+
+  function t(pt) {
+    if (idiomaAtual === "pt") return pt;
+    var dic = DIC[idiomaAtual];
+    return dic && dic.has(pt) ? dic.get(pt) : pt;
+  }
+
+  // Volta a traduzir um texto que o JS já tinha escrito (em qualquer língua)
+  function retraduzir(el) {
+    if (!el) return;
+    var texto = el.textContent;
+    el.textContent = t(DIC_PT.get(texto) || texto);
+  }
+
+  // Línguas que usam vírgula nas casas decimais (99,2) — as outras usam ponto (99.2)
+  function usaVirgula() { return ["pt", "es", "fr", "ru"].indexOf(idiomaAtual) >= 0; }
+
   /* =========================================================
      0. MODO CLARO / ESCURO
      Cria o botão no header de todas as páginas e guarda a
@@ -33,10 +73,11 @@
     try { localStorage.setItem("tema", tema); } catch (e) { /* modo privado: não guarda */ }
 
     if (botaoTema) {
-      botaoTema.setAttribute("aria-label", tema === "claro" ? "Mudar para modo escuro" : "Mudar para modo claro");
+      botaoTema.setAttribute("aria-label", tema === "claro" ? t("Mudar para modo escuro") : t("Mudar para modo claro"));
       botaoTema.title = botaoTema.getAttribute("aria-label");
     }
   }
+  aoMudarIdioma.push(function () { aplicarTema(temaAtual(), false); });
 
   var headerInner = document.querySelector(".header-inner");
   if (headerInner) {
@@ -90,8 +131,9 @@
   function definirMenu(abrir) {
     header.classList.toggle("open", abrir);
     toggle.setAttribute("aria-expanded", abrir ? "true" : "false");
-    toggle.setAttribute("aria-label", abrir ? "Fechar menu" : "Abrir menu");
+    toggle.setAttribute("aria-label", abrir ? t("Fechar menu") : t("Abrir menu"));
   }
+  if (toggle && header) aoMudarIdioma.push(function () { definirMenu(menuAberto()); });
 
   if (toggle && header) {
     toggle.addEventListener("click", function () {
@@ -159,13 +201,13 @@
      ========================================================= */
   function animarContador(el) {
     var texto = el.textContent.trim();
-    var partes = texto.match(/^([+-]?)(\d+(?:,\d+)?)(.*)$/);
+    var partes = texto.match(/^([+-]?)(\d+(?:[.,]\d+)?)(.*)$/);
     if (!partes) return;
 
     var sinal = partes[1];
     var alvo = parseFloat(partes[2].replace(",", "."));
     var sufixo = partes[3];
-    var decimais = partes[2].indexOf(",") >= 0 ? partes[2].split(",")[1].length : 0;
+    var decimais = /[.,]/.test(partes[2]) ? partes[2].split(/[.,]/)[1].length : 0;
     var duracao = 1400;
     var inicio = null;
 
@@ -173,7 +215,9 @@
       if (inicio === null) inicio = agora;
       var t = Math.min((agora - inicio) / duracao, 1);
       var suave = 1 - Math.pow(1 - t, 3); // abranda no fim (ease-out)
-      var valor = (alvo * suave).toFixed(decimais).replace(".", ",");
+      // em português a vírgula separa as casas decimais (99,2); em inglês é o ponto (99.2)
+      var valor = (alvo * suave).toFixed(decimais);
+      if (usaVirgula()) valor = valor.replace(".", ",");
       el.textContent = sinal + valor + sufixo;
       if (t < 1) requestAnimationFrame(passo);
     }
@@ -181,6 +225,15 @@
   }
 
   var contadores = document.querySelectorAll(".hero-stats strong");
+
+  // Ao mudar de língua, troca a vírgula/ponto decimal dos números
+  aoMudarIdioma.push(function () {
+    contadores.forEach(function (el) {
+      el.textContent = usaVirgula()
+        ? el.textContent.replace(/(\d)\.(\d)/, "$1,$2")
+        : el.textContent.replace(/(\d),(\d)/, "$1.$2");
+    });
+  });
   if (contadores.length && "IntersectionObserver" in window && !reduzMovimento) {
     var contadorObserver = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {
@@ -425,7 +478,7 @@
     /* ---- Fases da simulação ---- */
     function comecarPlaneamento() {
       posicao = pontos[pontos.length - 1];
-      moradaEl.textContent = "A calcular a melhor rota…";
+      moradaEl.textContent = t("A calcular a melhor rota…");
       tempoEl.textContent = "…";
       esperar(PAUSA_PLANEAR, function () {
         planearRota();
@@ -443,7 +496,7 @@
       concluidas++;
       distribuicao--;
       atualizarPainel();
-      tempoEl.textContent = "Entregue ✓";
+      tempoEl.textContent = t("Entregue ✓");
       proxima++;
 
       if (proxima < paragens.length) esperar(PAUSA_ENTREGA, seguirParaProxima);
@@ -452,7 +505,7 @@
     }
 
     function fimDoDia() {
-      moradaEl.textContent = "Todas as entregas de hoje feitas!";
+      moradaEl.textContent = t("Todas as entregas de hoje feitas!");
       tempoEl.textContent = "✓";
       esperar(PAUSA_FIM_DIA, function () {
         concluidas = CONCLUIDAS_INICIO;
@@ -499,11 +552,372 @@
       requestAnimationFrame(animar);
     }
 
+    // Ao mudar de língua, traduz o que estiver escrito no cartão "Próxima entrega"
+    aoMudarIdioma.push(function () { retraduzir(moradaEl); retraduzir(tempoEl); });
+
     concluidas = CONCLUIDAS_INICIO;
     distribuicao = DISTRIBUICAO_INICIO;
     atualizarPainel();
     comecarPlaneamento();
     requestAnimationFrame(animar);
+  }
+
+  /* =========================================================
+     7b. DEMONSTRAÇÃO DA APLICAÇÃO (dentro do portátil)
+     - Menu lateral: Mapa, Entregas, Equipa e Relatórios.
+     - Entregas: filtros e clicar numa entrega marca-a como entregue.
+     - Equipa: o botão de mensagem mostra um aviso.
+     - Relatórios: troca entre a semana e o mês.
+     Os textos estão todos no HTML (assim são traduzidos como o resto).
+     ========================================================= */
+  var appDemo = document.querySelector(".app-demo");
+  if (appDemo) iniciarAppDemo();
+
+  function iniciarAppDemo() {
+    var tabs = appDemo.querySelectorAll(".app-tab");
+    var ecras = appDemo.querySelectorAll(".app-ecra");
+    var caminhos = appDemo.querySelectorAll("[data-caminho]");
+
+    // Anima as barras do gráfico de novo (tira e volta a pôr a classe)
+    function reanimarBarras(conjunto) {
+      conjunto.classList.remove("mostrar");
+      void conjunto.offsetWidth; // obriga o browser a "reparar" que a classe saiu
+      conjunto.classList.add("mostrar");
+    }
+
+    /* ---- Separadores ---- */
+    function mostrarEcra(nome) {
+      tabs.forEach(function (b) {
+        var ativo = b.getAttribute("data-ecra") === nome;
+        b.classList.toggle("ativo", ativo);
+        b.setAttribute("aria-selected", ativo ? "true" : "false");
+      });
+      ecras.forEach(function (e) {
+        var ativo = e.getAttribute("data-ecra") === nome;
+        e.classList.toggle("ativo", ativo);
+        if (ativo) e.removeAttribute("inert"); else e.setAttribute("inert", "");
+      });
+      caminhos.forEach(function (c) { c.hidden = c.getAttribute("data-caminho") !== nome; });
+      if (nome === "relatorios") reanimarBarras(appDemo.querySelector(".ag-barras.mostrar"));
+    }
+    tabs.forEach(function (b) {
+      b.addEventListener("click", function () { mostrarEcra(b.getAttribute("data-ecra")); });
+    });
+    mostrarEcra("mapa");
+
+    /* ---- Entregas ---- */
+    var entregas = appDemo.querySelectorAll(".app-entrega");
+    var nEntregues = document.getElementById("app-n-entregues");
+    var filtroAtual = "todas";
+    var campoPesquisa = appDemo.querySelector(".app-procurar input");
+    var botaoUrgentes = appDemo.querySelector(".app-urgentes");
+    var semResultados = appDemo.querySelector(".app-sem-resultados");
+    var LIMITE_URGENTE = 30; // com 30 minutos ou menos de prazo, conta como urgente
+
+    // Tira acentos e põe em minúsculas ("Calçada" → "calcada"), para a pesquisa não falhar por isso
+    function normalizar(texto) {
+      return texto.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
+    }
+
+    // Urgente = ainda não entregue E (cliente pediu prioridade OU falta pouco tempo)
+    function eUrgente(b) {
+      if (b.getAttribute("data-estado") === "entregue") return false;
+      var prazo = Number(b.getAttribute("data-prazo"));
+      return b.getAttribute("data-prioridade") === "alta" || (prazo > 0 && prazo <= LIMITE_URGENTE);
+    }
+
+    // Escreve "Faltam 15 min" / "Faltam 2 h" e marca as urgentes
+    function escreverPrazos() {
+      entregas.forEach(function (b) {
+        var prazoEl = b.querySelector(".ae-prazo");
+        var prazo = Number(b.getAttribute("data-prazo"));
+        if (b.getAttribute("data-estado") === "entregue" || !prazo) {
+          prazoEl.textContent = "";
+        } else {
+          var tempo = prazo < 60 ? prazo + " min" : Math.round(prazo / 60) + " h";
+          prazoEl.textContent = t("Faltam {n}").replace("{n}", tempo);
+        }
+        prazoEl.classList.toggle("pouco-tempo", prazo > 0 && prazo <= LIMITE_URGENTE);
+        b.classList.toggle("urgente", eUrgente(b));
+      });
+    }
+
+    function aplicarFiltro() {
+      escreverPrazos();
+      var procura = normalizar(campoPesquisa.value.trim());
+      var soUrgentes = botaoUrgentes.getAttribute("aria-pressed") === "true";
+      var visiveis = 0;
+
+      entregas.forEach(function (b) {
+        var entregue = b.getAttribute("data-estado") === "entregue";
+        var esconder = (filtroAtual === "pendentes" && entregue) || (filtroAtual === "entregues" && !entregue);
+        if (soUrgentes && !eUrgente(b)) esconder = true;
+        // Procura no n.º, morada, cliente (e a palavra "urgente" também funciona)
+        if (procura) {
+          var texto = normalizar(
+            b.querySelector(".ae-id").textContent + " " +
+            b.querySelector(".ae-info strong").textContent + " " +
+            b.querySelector(".ae-info small span").textContent +
+            (eUrgente(b) ? " urgente " + t("Urgente") : ""));
+          if (texto.indexOf(procura) === -1) esconder = true;
+        }
+        b.parentNode.classList.toggle("escondida", esconder);
+        // Em "Urgentes", a que tem menos tempo aparece primeiro
+        b.parentNode.style.order = soUrgentes ? (Number(b.getAttribute("data-prazo")) || 999) : "";
+        if (!esconder) visiveis++;
+      });
+
+      semResultados.hidden = visiveis > 0;
+      nEntregues.textContent = appDemo.querySelectorAll('.app-entrega[data-estado="entregue"]').length;
+    }
+
+    campoPesquisa.addEventListener("input", aplicarFiltro);
+    botaoUrgentes.addEventListener("click", function () {
+      botaoUrgentes.setAttribute("aria-pressed", botaoUrgentes.getAttribute("aria-pressed") === "true" ? "false" : "true");
+      aplicarFiltro();
+    });
+    aoMudarIdioma.push(aplicarFiltro);
+    aplicarFiltro();
+
+    entregas.forEach(function (b) {
+      b.addEventListener("click", function () {
+        // Marca como entregue; se já estava, volta ao estado inicial (para poder experimentar outra vez)
+        if (b.getAttribute("data-estado") !== "entregue") {
+          b.setAttribute("data-estado", "entregue");
+          b.classList.remove("acabou");
+          void b.offsetWidth;
+          b.classList.add("acabou");
+        } else {
+          var inicial = b.getAttribute("data-inicial");
+          b.setAttribute("data-estado", inicial === "entregue" ? "pendente" : inicial);
+        }
+        aplicarFiltro();
+      });
+    });
+
+    appDemo.querySelectorAll("[data-filtro]").forEach(function (chip) {
+      chip.addEventListener("click", function () {
+        filtroAtual = chip.getAttribute("data-filtro");
+        appDemo.querySelectorAll("[data-filtro]").forEach(function (c) { c.classList.toggle("ativo", c === chip); });
+        aplicarFiltro();
+      });
+    });
+
+    /* ---- Equipa: aviso "Mensagem enviada a …" ---- */
+    var aviso = appDemo.querySelector(".app-aviso");
+    var avisoNome = appDemo.querySelector(".app-aviso-nome");
+    var temporizadorAviso;
+    appDemo.querySelectorAll(".ap-msg").forEach(function (b) {
+      b.addEventListener("click", function () {
+        avisoNome.textContent = b.getAttribute("data-nome");
+        aviso.classList.add("ver");
+        clearTimeout(temporizadorAviso);
+        temporizadorAviso = setTimeout(function () { aviso.classList.remove("ver"); }, 2200);
+      });
+    });
+
+    /* ---- Relatórios: Semana / Mês ---- */
+    appDemo.querySelectorAll("[data-periodo]").forEach(function (chip) {
+      chip.addEventListener("click", function () {
+        var periodo = chip.getAttribute("data-periodo");
+        appDemo.querySelectorAll("[data-periodo]").forEach(function (c) { c.classList.toggle("ativo", c === chip); });
+        appDemo.querySelectorAll(".app-kpis strong").forEach(function (s) {
+          s.textContent = s.getAttribute("data-" + periodo);
+        });
+        appDemo.querySelectorAll(".ag-barras").forEach(function (g) { g.classList.remove("mostrar"); });
+        reanimarBarras(appDemo.querySelector(".ag-" + periodo));
+      });
+    });
+  }
+
+  /* =========================================================
+     7c. "SISTEMA" DO PORTÁTIL
+     O portátil começa desligado. O botão de ligar é a tecla do
+     canto do teclado: ao carregar aparece o logótipo a carregar e
+     depois o ambiente de trabalho com ícones.
+     - RouteTrack: abre a demonstração da app (o "X" volta atrás).
+     - As outras apps abrem uma janela pequena com algo para mexer.
+     O estado fica em .portatil[data-pc] e o CSS mostra o ecrã certo.
+     ========================================================= */
+  var portatil = document.querySelector(".portatil");
+  if (portatil && portatil.querySelector(".pc-so")) iniciarPC();
+
+  function iniciarPC() {
+    var so = portatil.querySelector(".pc-so");
+    var app = portatil.querySelector(".app-demo");
+    var ecras = so.querySelectorAll("[data-pc-ecra]");
+    var iconeRT = so.querySelector(".pc-app-rt");
+    var dica = so.querySelector(".pc-dica");
+    var hora = so.querySelector(".pc-hora");
+    var energia = portatil.querySelector(".pd-energia");
+    var janelas = so.querySelectorAll(".pc-janela");
+    var temporizadorArranque;
+
+    // Só mexe no foco se o utilizador já estiver a usar o portátil (teclado)
+    function focar(el) {
+      if (el && portatil.contains(document.activeElement)) el.focus({ preventScroll: true });
+    }
+
+    function mudarEstado(novo) {
+      portatil.setAttribute("data-pc", novo);
+      var naApp = novo === "app";
+      // O que não se vê não pode receber cliques nem foco
+      if (naApp) { app.removeAttribute("inert"); so.setAttribute("inert", ""); }
+      else { app.setAttribute("inert", ""); so.removeAttribute("inert"); }
+      ecras.forEach(function (e) {
+        if (e.getAttribute("data-pc-ecra") === novo) e.removeAttribute("inert");
+        else e.setAttribute("inert", "");
+      });
+      energia.setAttribute("aria-label", novo === "desligado" ? t("Ligar o portátil") : t("Desligar o portátil"));
+      energia.title = energia.getAttribute("aria-label");
+    }
+    aoMudarIdioma.push(function () { mudarEstado(portatil.getAttribute("data-pc")); escreverData(); });
+
+    function atualizarHora() {
+      var d = new Date();
+      hora.textContent = ("0" + d.getHours()).slice(-2) + ":" + ("0" + d.getMinutes()).slice(-2);
+    }
+    atualizarHora();
+    setInterval(atualizarHora, 20000);
+
+    /* ---- Botão de ligar/desligar (no teclado) ---- */
+    energia.addEventListener("click", function () {
+      clearTimeout(temporizadorArranque);
+      if (portatil.getAttribute("data-pc") !== "desligado") {
+        fecharJanelas();
+        mudarEstado("desligado");
+        return;
+      }
+      mudarEstado("arranque");
+      temporizadorArranque = setTimeout(function () {
+        mudarEstado("ambiente");
+      }, reduzMovimento ? 300 : 1800);
+    });
+
+    /* ---- Janelas das outras apps ---- */
+    function fecharJanelas() {
+      janelas.forEach(function (j) { j.hidden = true; });
+      dica.style.visibility = "";
+    }
+    function abrirJanela(nome) {
+      fecharJanelas();
+      var j = so.querySelector('.pc-janela[data-janela="' + nome + '"]');
+      j.hidden = false;
+      dica.style.visibility = "hidden";
+      focar(j.querySelector(".pc-janela-fechar"));
+    }
+    janelas.forEach(function (j) {
+      j.querySelector(".pc-janela-fechar").addEventListener("click", function () {
+        var nome = j.getAttribute("data-janela");
+        fecharJanelas();
+        focar(so.querySelector('.pc-app[data-app="' + nome + '"]'));
+      });
+    });
+
+    // Ícones do ambiente de trabalho
+    so.querySelectorAll(".pc-app").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var nome = b.getAttribute("data-app");
+        if (nome !== "routetrack") { abrirJanela(nome); return; }
+        // A app RouteTrack "cresce" a partir do sítio do ícone
+        fecharJanelas();
+        var r = b.querySelector(".pc-icone").getBoundingClientRect();
+        var a = app.getBoundingClientRect();
+        app.style.setProperty("--abrir-x", (r.left + r.width / 2 - a.left) + "px");
+        app.style.setProperty("--abrir-y", (r.top + r.height / 2 - a.top) + "px");
+        mudarEstado("app");
+        focar(app.querySelector(".app-tab.ativo"));
+      });
+    });
+
+    // "X" da app RouteTrack: volta ao ambiente de trabalho
+    app.querySelector(".app-fechar").addEventListener("click", function () {
+      mudarEstado("ambiente");
+      iconeRT.focus({ preventScroll: true });
+    });
+
+    /* Navegador: recarregar a página (o número de visitas sobe) */
+    var site = so.querySelector(".pj-site");
+    var visitas = so.querySelector(".pj-visitas");
+    var recarregar = so.querySelector(".pj-recarregar");
+    recarregar.addEventListener("click", function () {
+      recarregar.classList.remove("girar");
+      void recarregar.offsetWidth;
+      recarregar.classList.add("girar");
+      site.classList.add("a-carregar");
+      setTimeout(function () {
+        visitas.textContent = Number(visitas.textContent) + 1 + Math.floor(Math.random() * 3);
+        site.classList.remove("a-carregar");
+      }, 500);
+    });
+
+    /* Mensagens: escrever e enviar (o João responde) */
+    var msgs = so.querySelector(".pj-msgs");
+    var formMsg = so.querySelector(".pj-escrever");
+    function juntarMensagem(texto, minha, nome) {
+      var p = document.createElement("p");
+      p.className = "pj-msg" + (minha ? " eu" : "");
+      if (nome) { var b = document.createElement("b"); b.textContent = nome; p.appendChild(b); }
+      var s = document.createElement("span");
+      s.textContent = texto; // textContent: o que se escreve nunca é tratado como HTML
+      p.appendChild(s);
+      msgs.appendChild(p);
+      msgs.scrollTop = msgs.scrollHeight;
+    }
+    formMsg.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var campo = formMsg.querySelector("input");
+      var texto = campo.value.trim();
+      if (!texto) return;
+      juntarMensagem(texto, true);
+      campo.value = "";
+      setTimeout(function () { juntarMensagem(t("Combinado, obrigado!"), false, "João Silva"); }, 900);
+    });
+
+    /* Ficheiros: clicar seleciona */
+    var ficheiros = so.querySelectorAll(".pj-ficheiros button");
+    ficheiros.forEach(function (b) {
+      b.addEventListener("click", function () {
+        ficheiros.forEach(function (o) { o.classList.toggle("selecionado", o === b); });
+      });
+    });
+
+    /* Calendário: data de hoje e eventos que se marcam como feitos */
+    var dataEl = so.querySelector(".pj-data");
+    function escreverData() {
+      try {
+        var texto = new Date().toLocaleDateString(document.documentElement.lang || "pt-PT",
+          { weekday: "long", day: "numeric", month: "long" });
+        dataEl.textContent = texto.charAt(0).toUpperCase() + texto.slice(1); // só a 1.ª letra em maiúscula
+      } catch (erro) { dataEl.textContent = new Date().toLocaleDateString(); }
+    }
+    escreverData();
+    so.querySelectorAll(".pj-eventos button").forEach(function (b) {
+      b.addEventListener("click", function () { b.classList.toggle("feito"); });
+    });
+
+    /* Definições: brilho, luz noturna e cor do fundo */
+    var brilho = so.querySelector(".pj-brilho");
+    var luz = so.querySelector(".pj-interruptor");
+    function aplicarEcra() {
+      var filtro = "brightness(" + brilho.value / 100 + ")" + (luz.getAttribute("aria-checked") === "true" ? " sepia(.55)" : "");
+      so.style.filter = filtro;
+      app.style.filter = filtro;
+    }
+    brilho.addEventListener("input", aplicarEcra);
+    luz.addEventListener("click", function () {
+      luz.setAttribute("aria-checked", luz.getAttribute("aria-checked") === "true" ? "false" : "true");
+      aplicarEcra();
+    });
+    var ambiente = so.querySelector(".pc-ambiente");
+    so.querySelectorAll(".pj-fundos [data-fundo]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        so.querySelectorAll(".pj-fundos [data-fundo]").forEach(function (o) { o.classList.toggle("ativo", o === b); });
+        ambiente.setAttribute("data-fundo", b.getAttribute("data-fundo"));
+      });
+    });
+
+    mudarEstado("desligado");
   }
 
   /* =========================================================
@@ -519,25 +933,35 @@
 
     var regras = {
       nome: function (v) {
-        if (!v) return "Escreve o teu nome.";
-        if (v.length < 2) return "O nome tem de ter pelo menos 2 letras.";
+        if (!v) return t("Escreve o teu nome.");
+        if (v.length < 2) return t("O nome tem de ter pelo menos 2 letras.");
         return "";
       },
       email: function (v) {
-        if (!v) return "Escreve o teu email.";
-        if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)) return "Este email não parece válido (ex.: nome@empresa.pt).";
+        if (!v) return t("Escreve o teu email.");
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)) return t("Este email não parece válido (ex.: nome@empresa.pt).");
         return "";
       },
       mensagem: function (v) {
-        if (!v) return "Escreve a tua mensagem.";
-        if (v.length < 10) return "A mensagem tem de ter pelo menos 10 caracteres (faltam " + (10 - v.length) + ").";
+        if (!v) return t("Escreve a tua mensagem.");
+        if (v.length < 10) {
+          // {n} é substituído pelo número de caracteres que faltam
+          return t("A mensagem tem de ter pelo menos 10 caracteres (faltam {n}).").replace("{n}", 10 - v.length);
+        }
         return "";
       }
     };
 
     var aviso = document.getElementById("contacto-aviso");
     var botao = form.querySelector('button[type="submit"]');
-    var textoBotao = botao.textContent;
+
+    // Ao mudar de língua, volta a mostrar os erros visíveis na nova língua
+    aoMudarIdioma.push(function () {
+      Object.keys(regras).forEach(function (id) {
+        var erro = document.getElementById("erro-" + id);
+        if (erro && !erro.hidden) validarCampo(id);
+      });
+    });
 
     // Cria a linha de erro debaixo de cada campo com regras
     Object.keys(regras).forEach(function (id) {
@@ -585,12 +1009,13 @@
       }
 
       // Simula o envio
+      var textoBotao = botao.innerHTML; // guarda o texto atual (na língua que estiver)
       botao.disabled = true;
-      botao.textContent = "A enviar…";
+      botao.textContent = t("A enviar…");
 
       setTimeout(function () {
         botao.disabled = false;
-        botao.textContent = textoBotao;
+        botao.innerHTML = textoBotao;
         form.reset();
         Object.keys(regras).forEach(function (id) {
           document.getElementById(id).removeAttribute("aria-invalid");
@@ -682,37 +1107,73 @@
   }
 
   /* =========================================================
-     10. BOTÃO "VOLTAR AO TOPO"
+     10. BOTÃO "VOLTAR AO TOPO" (em forma de estrada)
      Só aparece em páginas compridas, depois de descer um pouco.
-     O anel à volta mostra quanto da página já foi lido.
+     É uma estrada vertical: no topo está o pino (o destino, que é
+     o início da página). À medida que se desce, o entregador desce
+     pela estrada e o caminho feito fica vermelho. Ao clicar, a
+     página sobe e o entregador conduz de volta até ao pino,
+     porque a posição dele segue o scroll.
      ========================================================= */
   function iniciarVoltarAoTopo() {
     var raiz = document.documentElement;
     if (raiz.scrollHeight < window.innerHeight * 2.5) return; // página curta
 
-    var PERIMETRO = 2 * Math.PI * 22; // perímetro do anel (raio 22)
+    // Coordenadas dentro do desenho (viewBox 40 x 160)
+    var TOPO = 34;   // onde o camião está no início da página
+    var FUNDO = 142; // onde está no fim da página
 
     var botao = document.createElement("button");
     botao.type = "button";
     botao.className = "voltar-topo";
-    botao.setAttribute("aria-label", "Voltar ao topo");
+    botao.setAttribute("aria-label", t("Voltar ao topo"));
+    botao.title = t("Voltar ao topo");
+    aoMudarIdioma.push(function () {
+      botao.setAttribute("aria-label", t("Voltar ao topo"));
+      botao.title = t("Voltar ao topo");
+    });
     botao.innerHTML =
-      '<svg class="vt-anel" viewBox="0 0 48 48" aria-hidden="true">' +
-        '<circle class="vt-fundo" cx="24" cy="24" r="22"/>' +
-        '<circle class="vt-progresso" cx="24" cy="24" r="22"/>' +
-      "</svg>" +
-      '<svg class="vt-seta" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>';
+      '<svg class="vt-desenho" viewBox="0 0 40 160" aria-hidden="true">' +
+        '<rect class="vt-estrada" x="12" y="24" width="16" height="128" rx="3"/>' +         // o alcatrão
+        '<rect class="vt-progresso" x="12" y="24" width="16" height="0" rx="3"/>' +         // caminho já feito
+        '<line class="vt-faixa" x1="20" y1="27" x2="20" y2="149"/>' +                       // tracejado do meio
+        '<rect class="vt-fim" x="15" y="152" width="10" height="3" rx="1.5"/>' +             // fim da estrada
+        // o camião visto de cima (desenhado de frente para baixo, centrado em 0,0)
+        '<g class="vt-camiao" transform="translate(20 ' + TOPO + ')">' +
+          '<g class="vt-camiao-corpo">' +
+            '<rect class="vt-carga" x="-5" y="-10" width="10" height="13" rx="1.5"/>' +   // caixa de carga
+            '<rect class="vt-faixa-carga" x="-5" y="-3.5" width="10" height="1.6"/>' +     // risca vermelha
+            '<rect class="vt-cabine" x="-4.6" y="3.6" width="9.2" height="6.4" rx="2.2"/>' + // cabine
+            '<rect class="vt-vidro" x="-3.4" y="7" width="6.8" height="2" rx="0.8"/>' +     // para-brisas
+          "</g>" +
+        "</g>" +
+        // pino de localização no topo (o destino)
+        '<g class="vt-pino"><path d="M20 22s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="20" cy="11" r="2.4"/></g>' +
+      "</svg>";
     document.body.appendChild(botao);
 
     var progresso = botao.querySelector(".vt-progresso");
-    progresso.style.strokeDasharray = PERIMETRO;
+    var camiao = botao.querySelector(".vt-camiao");
+    var corpo = botao.querySelector(".vt-camiao-corpo");
+    var ultimoScroll = window.scrollY;
 
     var pedido = false;
     function atualizar() {
       var maximo = raiz.scrollHeight - window.innerHeight;
       var lido = maximo > 0 ? Math.min(window.scrollY / maximo, 1) : 0;
-      progresso.style.strokeDashoffset = PERIMETRO * (1 - lido);
+
+      // o camião desce pela estrada; o caminho feito (do topo até ele) fica vermelho
+      var y = TOPO + lido * (FUNDO - TOPO);
+      camiao.setAttribute("transform", "translate(20 " + y.toFixed(2) + ")");
+      progresso.setAttribute("height", Math.max(0, y - 24).toFixed(2));
+
+      // vira-se conforme o sentido: a descer olha para baixo, a subir olha para cima
+      if (window.scrollY < ultimoScroll - 2) corpo.classList.add("a-subir");
+      else if (window.scrollY > ultimoScroll + 2) corpo.classList.remove("a-subir");
+      ultimoScroll = window.scrollY;
+
       botao.classList.toggle("visivel", window.scrollY > 500);
+      botao.classList.toggle("chegou", lido > 0.995); // fim da página: o fim da estrada "acende"
       pedido = false;
     }
 
@@ -732,11 +1193,11 @@
   else window.addEventListener("load", iniciarVoltarAoTopo);
 
   /* =========================================================
-     11. "COMO FUNCIONA": LINHA DO TEMPO QUE SEGUE A ESCOLHA
+     11. "COMO FUNCIONA": BOLA QUE ANDA COM O SCROLL
      A linha une os números dos passos (na horizontal no
-     computador, na vertical no telemóvel). Ao passar o rato,
-     tocar ou navegar com o teclado num passo, a linha avança
-     (ou recua) até esse passo e os números até lá acendem.
+     computador, na vertical no telemóvel). Ao descer a página,
+     uma bola percorre a linha; quando chega a um número, ele
+     acende e o cartão desse passo aparece. Ao subir, recua.
      ========================================================= */
   var passosWrap = document.querySelector(".steps-wrap");
   if (passosWrap) iniciarPassos(passosWrap);
@@ -778,30 +1239,122 @@
     }
 
     var itens = wrap.querySelectorAll(".step-item");
-    var escolhido = 0; // começa no passo 1
+    var total = numeros.length - 1;
 
-    // Enche a linha até ao passo escolhido (0 = passo 1)
-    function atualizar() {
-      var p = escolhido / (numeros.length - 1);
-      progresso.style.transform = (vertical ? "scaleY(" : "scaleX(") + p + ")";
-      numeros.forEach(function (n, i) { n.classList.toggle("ativo", i <= escolhido); });
-      itens.forEach(function (item, i) { item.classList.toggle("escolhido", i === escolhido); });
+    // A bola que percorre a linha
+    var bola = document.createElement("span");
+    bola.className = "steps-bola";
+    bola.setAttribute("aria-hidden", "true");
+    linha.insertAdjacentElement("afterend", bola);
+    wrap.classList.add("steps-scroll");
+
+    // Troços entre números: quando a bola já passou, ficam com bolinhas
+    // a ir e vir (classes .tec-ponto, definidas no styles.css)
+    var segmentos = [];
+    for (var s = 0; s < total; s++) {
+      var seg = document.createElement("span");
+      seg.className = "steps-seg";
+      seg.setAttribute("aria-hidden", "true");
+      seg.innerHTML = '<span class="tec-ponto"></span><span class="tec-ponto volta"></span>';
+      bola.insertAdjacentElement("beforebegin", seg);
+      segmentos.push(seg);
     }
 
-    function escolher(i) {
-      if (i === escolhido) return;
-      escolhido = i;
-      atualizar();
+    function posicionarSegmentos() {
+      segmentos.forEach(function (seg, i) {
+        var a = centro(numeros[i]), b = centro(numeros[i + 1]);
+        seg.classList.toggle("vertical", vertical);
+        if (vertical) {
+          seg.style.left = (a.x - 1) + "px";
+          seg.style.top = a.y + "px";
+          seg.style.width = "2px";
+          seg.style.height = (b.y - a.y) + "px";
+        } else {
+          seg.style.left = a.x + "px";
+          seg.style.top = (a.y - 1) + "px";
+          seg.style.width = (b.x - a.x) + "px";
+          seg.style.height = "2px";
+        }
+      });
     }
 
-    itens.forEach(function (item, i) {
-      item.tabIndex = 0; // permite escolher com o teclado (Tab)
-      item.addEventListener("mouseenter", function () { escolher(i); });
-      item.addEventListener("focus", function () { escolher(i); });
-      item.addEventListener("click", function () { escolher(i); }); // toque no telemóvel
-    });
+    var alvo = 0;     // onde a bola devia estar (pelo scroll), de 0 a 1
+    var atual = 0;    // onde está agora (vai atrás do alvo, suavemente)
+    var entrou = false;
+    var aAnimar = false;
 
-    function remedir() { medir(); atualizar(); }
+    // Quanto já se desceu nesta parte da página (0 = início da linha, 1 = fim)
+    function calcularAlvo() {
+      var vh = window.innerHeight;
+      var r = wrap.getBoundingClientRect();
+      // Sem animações (acessibilidade): mostra tudo de uma vez
+      if (reduzMovimento || document.documentElement.hasAttribute("data-a11y-pausa")) {
+        entrou = true;
+        return 1;
+      }
+      var p;
+      if (vertical) {
+        // Telemóvel: a bola acompanha uma "marca" a 60% da altura do ecrã
+        var inicioLinha = r.top + primeiro.y;
+        p = (vh * 0.6 - inicioLinha) / (ultimo.y - primeiro.y);
+        entrou = vh * 0.6 >= inicioLinha - 40;
+      } else {
+        // Computador: a linha enche enquanto o bloco sobe de 85% para 35% do ecrã
+        var y = r.top + primeiro.y;
+        p = (vh * 0.85 - y) / (vh * 0.45);
+        entrou = y <= vh * 0.88;
+      }
+      // Já muito perto do fim conta como fim (para o último passo nunca ficar "preso")
+      if (p > 0.97) p = 1;
+      return Math.max(0, Math.min(1, p));
+    }
+
+    // Folga: a bola "chegou" a um número quando lhe toca na borda, não só no centro
+    function folga() {
+      var comprimento = vertical ? ultimo.y - primeiro.y : ultimo.x - primeiro.x;
+      var tamanho = vertical ? numeros[0].offsetHeight : numeros[0].offsetWidth;
+      return comprimento > 0 ? (tamanho / 2) / comprimento : 0;
+    }
+
+    function desenhar() {
+      progresso.style.transform = (vertical ? "scaleY(" : "scaleX(") + atual + ")";
+      var x = vertical ? primeiro.x : primeiro.x + atual * (ultimo.x - primeiro.x);
+      var y = vertical ? primeiro.y + atual * (ultimo.y - primeiro.y) : primeiro.y;
+      bola.style.transform = "translate(" + x + "px, " + y + "px)";
+      bola.classList.toggle("ver", entrou && atual < 0.999);
+
+      // Passos a que a bola já chegou: número aceso e cartão à vista
+      var ultimoChegado = -1;
+      var f = folga();
+      itens.forEach(function (item, i) {
+        var chegou = entrou && atual >= i / total - f;
+        numeros[i].classList.toggle("ativo", chegou);
+        item.classList.toggle("visivel", chegou);
+        if (chegou) ultimoChegado = i;
+      });
+      itens.forEach(function (item, i) { item.classList.toggle("escolhido", i === ultimoChegado); });
+      segmentos.forEach(function (seg, i) { seg.classList.toggle("ver", i < ultimoChegado); });
+    }
+
+    // A bola não salta: aproxima-se do alvo um bocadinho em cada frame
+    // (com uma velocidade mínima, para não ficar a "arrastar-se" no fim)
+    function animar() {
+      var falta = alvo - atual;
+      var passoBola = Math.max(Math.abs(falta) * 0.14, 0.006);
+      if (Math.abs(falta) <= passoBola) atual = alvo;
+      else atual += falta > 0 ? passoBola : -passoBola;
+      desenhar();
+      if (atual !== alvo) requestAnimationFrame(animar);
+      else aAnimar = false;
+    }
+
+    function aoRolar() {
+      alvo = calcularAlvo();
+      if (!aAnimar) { aAnimar = true; requestAnimationFrame(animar); }
+    }
+
+    function remedir() { medir(); posicionarSegmentos(); alvo = calcularAlvo(); atual = alvo; desenhar(); }
+    window.addEventListener("scroll", aoRolar, { passive: true });
     window.addEventListener("resize", remedir);
     window.addEventListener("load", remedir); // as letras e imagens mudam as medidas
 
@@ -811,34 +1364,54 @@
   /* =========================================================
      12. PLANOS: TROCA ENTRE PREÇO MENSAL E ANUAL
      Cada preço tem os dois valores no HTML (data-mensal e
-     data-anual). Ao trocar, o número conta até ao novo valor
-     e a nota por baixo também muda.
+     data-anual). Ao trocar, o número conta até ao novo valor,
+     o "/mês" passa a "/ano" e a nota por baixo também muda.
+     Os números levam separador de milhares (1.190, 1,190…).
      ========================================================= */
   var botoesPeriodo = document.querySelectorAll(".faturacao-opcao");
   if (botoesPeriodo.length) iniciarPlanos();
 
+  // Separador de milhares de cada língua (pt/es: 1.190, en: 1,190, fr/ru: 1 190)
+  function formatarNumero(n) {
+    var separador = { pt: ".", es: ".", en: ",", fr: " ", ru: " " }[idiomaAtual] || ".";
+    return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, separador);
+  }
+
   function iniciarPlanos() {
     var valores = document.querySelectorAll(".plano-valor");
     var notas = document.querySelectorAll(".plano-nota[data-nota-mensal]");
+    var periodos = document.querySelectorAll(".plano-periodo[data-alterna]");
+    var periodoAtual = "mensal";
+
+    // O valor numérico de cada preço fica guardado em data-valor
+    valores.forEach(function (el) { el.setAttribute("data-valor", el.getAttribute("data-mensal")); });
 
     // Faz o número contar do valor atual até ao novo
     function animarValor(el, ate) {
-      var de = parseInt(el.textContent, 10) || 0;
-      if (de === ate) return;
-      if (reduzMovimento) { el.textContent = ate; return; }
+      var de = parseInt(el.getAttribute("data-valor"), 10) || 0;
+      el.setAttribute("data-valor", ate);
+      if (de === ate) { el.textContent = formatarNumero(ate); return; }
+      if (reduzMovimento) { el.textContent = formatarNumero(ate); return; }
 
       var duracao = 450, inicio = null;
       function passo(agora) {
         if (inicio === null) inicio = agora;
         var t = Math.min((agora - inicio) / duracao, 1);
         var suave = 1 - Math.pow(1 - t, 3);
-        el.textContent = Math.round(de + (ate - de) * suave);
+        el.textContent = formatarNumero(Math.round(de + (ate - de) * suave));
         if (t < 1) requestAnimationFrame(passo);
       }
       requestAnimationFrame(passo);
     }
 
+    function escreverPeriodos() {
+      periodos.forEach(function (el) {
+        el.textContent = t(periodoAtual === "anual" ? "/ano" : "/mês");
+      });
+    }
+
     function definirPeriodo(periodo) {
+      periodoAtual = periodo;
       botoesPeriodo.forEach(function (b) {
         var ativo = b.getAttribute("data-periodo") === periodo;
         b.classList.toggle("ativo", ativo);
@@ -850,9 +1423,17 @@
       });
 
       notas.forEach(function (el) {
-        el.textContent = el.getAttribute("data-nota-" + periodo);
+        el.textContent = t(el.getAttribute("data-nota-" + periodo));
       });
+      escreverPeriodos();
     }
+
+    // Ao mudar de língua: notas, "/mês"/"/ano" e separador de milhares
+    aoMudarIdioma.push(function () {
+      notas.forEach(retraduzir);
+      escreverPeriodos();
+      valores.forEach(function (el) { el.textContent = formatarNumero(el.getAttribute("data-valor")); });
+    });
 
     botoesPeriodo.forEach(function (b) {
       b.addEventListener("click", function () {
@@ -874,8 +1455,10 @@
       cartao.classList.toggle("aberto", abrir);
       cartao.setAttribute("aria-expanded", abrir ? "true" : "false");
       var ver = cartao.querySelector(".card-ver");
-      if (ver) ver.textContent = abrir ? "Ver menos" : "Ver mais";
+      if (ver) ver.textContent = abrir ? t("Ver menos") : t("Ver mais");
     }
+
+    aoMudarIdioma.push(function () { coluna.querySelectorAll(".card-ver").forEach(retraduzir); });
 
     function alternar(cartao) {
       var abrir = !cartao.classList.contains("aberto");
@@ -1055,4 +1638,158 @@
   });
 
   aplicarA11y();
+
+  /* =========================================================
+     15. LÍNGUAS: PT, EN, ES, FR, RU
+     - Percorre a página e guarda, para cada texto que existe nas
+       traduções, a versão portuguesa (a que está no HTML).
+     - O menu de línguas troca esses textos, os placeholders, as
+       etiquetas para leitores de ecrã, o título da página e o
+       <html lang>. A escolha fica guardada no browser.
+     - Os textos que o JS vai mudando (mapa, planos, "Ver mais",
+       erros do formulário…) usam t() e as funções aoMudarIdioma.
+     ========================================================= */
+  var NOMES_IDIOMAS = {
+    pt: "Português", en: "English", es: "Español",
+    fr: "Français", ru: "Русский"
+  };
+  function normalizar(s) { return s.replace(/\s+/g, " ").trim(); }
+
+  // Elementos que o JS controla e que por isso ficam de fora da troca direta
+  var FORA_I18N = "script, style, svg, #proxima-morada, #proxima-tempo, .plano-valor, " +
+    ".plano-nota[data-nota-mensal], .plano-periodo[data-alterna], .card-ver, #stat-concluidas, #stat-distribuicao, " +
+    ".hero-stats strong, #year, .idioma-menu, .form-erro";
+  var FORA_ATRIBUTOS = ".tema-toggle, .nav-toggle, .idioma-menu, .voltar-topo";
+  var DIC_REF = DIC.en || new Map(); // o inglês tem todas as frases: serve para saber o que se traduz
+
+  var textosI18n = [];    // { el, pt, chave }
+  var atributosI18n = []; // { el, atributo, pt }
+  var dentroDe = null;    // último elemento guardado (para saltar os filhos)
+
+  document.body.querySelectorAll("*").forEach(function (el) {
+    if (dentroDe && dentroDe.contains(el)) return;
+    if (el.closest(FORA_I18N)) return;
+
+    var temTexto = Array.prototype.some.call(el.childNodes, function (n) {
+      return n.nodeType === 3 && n.textContent.trim();
+    });
+    if (!temTexto) return;
+
+    // data-chave permite usar outra frase das traduções só neste elemento
+    // (ex.: o plano "Empresa" usa "Plano Empresa" = "Business", e não "Company")
+    var chave = el.getAttribute("data-chave") || normalizar(el.innerHTML);
+    if (!DIC_REF.has(chave)) return;
+
+    textosI18n.push({ el: el, pt: el.innerHTML, chave: chave });
+    dentroDe = el;
+  });
+
+  document.querySelectorAll("[placeholder], [aria-label], [title]").forEach(function (el) {
+    if (el.closest(FORA_ATRIBUTOS)) return;
+    ["placeholder", "aria-label", "title"].forEach(function (atributo) {
+      var pt = el.getAttribute(atributo);
+      if (pt && DIC_REF.has(pt)) atributosI18n.push({ el: el, atributo: atributo, pt: pt });
+    });
+  });
+
+  var tituloPT = document.title;
+  var metaDescricao = document.querySelector('meta[name="description"]');
+  var descricaoPT = metaDescricao ? metaDescricao.getAttribute("content") : "";
+
+  // Menu de línguas: botão com o código da língua atual + lista
+  var botaoIdioma = null, listaIdiomas = null, menuIdioma = null;
+
+  function fecharMenuIdioma(devolverFoco) {
+    if (!menuIdioma || !menuIdioma.classList.contains("aberto")) return;
+    menuIdioma.classList.remove("aberto");
+    botaoIdioma.setAttribute("aria-expanded", "false");
+    if (devolverFoco) botaoIdioma.focus();
+  }
+
+  if (headerInner) {
+    menuIdioma = document.createElement("div");
+    menuIdioma.className = "idioma-menu";
+
+    botaoIdioma = document.createElement("button");
+    botaoIdioma.type = "button";
+    botaoIdioma.className = "idioma-toggle";
+    botaoIdioma.setAttribute("aria-haspopup", "true");
+    botaoIdioma.setAttribute("aria-expanded", "false");
+
+    listaIdiomas = document.createElement("ul");
+    listaIdiomas.className = "idioma-lista";
+    listaIdiomas.setAttribute("role", "menu");
+    IDIOMAS.forEach(function (codigo) {
+      var item = document.createElement("li");
+      item.setAttribute("role", "none");
+      var opcao = document.createElement("button");
+      opcao.type = "button";
+      opcao.setAttribute("role", "menuitemradio");
+      opcao.setAttribute("lang", codigo);
+      opcao.setAttribute("data-idioma", codigo);
+      opcao.innerHTML = '<span class="idioma-codigo">' + codigo.toUpperCase() + "</span>" + NOMES_IDIOMAS[codigo];
+      opcao.addEventListener("click", function () {
+        aplicarIdioma(codigo);
+        fecharMenuIdioma(true);
+      });
+      item.appendChild(opcao);
+      listaIdiomas.appendChild(item);
+    });
+
+    menuIdioma.appendChild(botaoIdioma);
+    menuIdioma.appendChild(listaIdiomas);
+    headerInner.insertBefore(menuIdioma, botaoTema || headerInner.querySelector(".nav-toggle") || null);
+
+    botaoIdioma.addEventListener("click", function () {
+      var abrir = !menuIdioma.classList.contains("aberto");
+      menuIdioma.classList.toggle("aberto", abrir);
+      botaoIdioma.setAttribute("aria-expanded", abrir ? "true" : "false");
+      if (abrir) {
+        var atual = listaIdiomas.querySelector('[aria-checked="true"]');
+        if (atual) atual.focus();
+      }
+    });
+    document.addEventListener("click", function (e) {
+      if (!menuIdioma.contains(e.target)) fecharMenuIdioma(false);
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") fecharMenuIdioma(true);
+    });
+  }
+
+  function aplicarIdioma(idioma) {
+    if (!DIC[idioma] && idioma !== "pt") idioma = "pt";
+    idiomaAtual = idioma;
+
+    textosI18n.forEach(function (item) {
+      var alvo = idioma === "pt" ? item.pt : (DIC[idioma].get(item.chave) || item.pt);
+      // só mexe se for diferente (não recria o que já está certo)
+      if (normalizar(item.el.innerHTML) !== normalizar(alvo)) item.el.innerHTML = alvo;
+    });
+    atributosI18n.forEach(function (item) { item.el.setAttribute(item.atributo, t(item.pt)); });
+
+    document.title = t(tituloPT);
+    if (metaDescricao) metaDescricao.setAttribute("content", t(descricaoPT));
+    document.documentElement.lang = idioma;
+
+    if (botaoIdioma) {
+      botaoIdioma.textContent = idioma.toUpperCase();
+      botaoIdioma.setAttribute("aria-label", t("Mudar idioma") + ": " + NOMES_IDIOMAS[idioma]);
+      botaoIdioma.title = botaoIdioma.getAttribute("aria-label");
+      listaIdiomas.querySelectorAll("[data-idioma]").forEach(function (opcao) {
+        opcao.setAttribute("aria-checked", opcao.getAttribute("data-idioma") === idioma ? "true" : "false");
+      });
+    }
+
+    try { localStorage.setItem("idioma", idioma); } catch (e) { /* modo privado */ }
+
+    aoMudarIdioma.forEach(function (f) { f(); });
+    // avisa outras partes do site (ex.: o assistente em js/bot.js) que a língua mudou
+    document.dispatchEvent(new CustomEvent("idiomamudou", { detail: idioma }));
+
+    document.documentElement.classList.remove("i18n-pendente");
+    window.dispatchEvent(new Event("resize")); // o texto muda de tamanho: volta a medir
+  }
+
+  aplicarIdioma(idiomaAtual);
 })();
