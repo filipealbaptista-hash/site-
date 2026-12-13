@@ -768,9 +768,17 @@
         if (e.getAttribute("data-pc-ecra") === novo) e.removeAttribute("inert");
         else e.setAttribute("inert", "");
       });
-      energia.setAttribute("aria-label", novo === "desligado" ? t("Ligar o portátil") : t("Desligar o portátil"));
+      // Em ecrãs pequenos o portátil passa a ser um telemóvel (CSS), e o botão diz isso
+      var tel = ecraTelemovel.matches;
+      energia.setAttribute("aria-label", novo === "desligado"
+        ? (tel ? t("Ligar o telemóvel") : t("Ligar o portátil"))
+        : (tel ? t("Desligar o telemóvel") : t("Desligar o portátil")));
       energia.title = energia.getAttribute("aria-label");
     }
+    var ecraTelemovel = window.matchMedia("(max-width: 560px)");
+    function reescreverBotao() { mudarEstado(portatil.getAttribute("data-pc")); }
+    if (ecraTelemovel.addEventListener) ecraTelemovel.addEventListener("change", reescreverBotao);
+    else if (ecraTelemovel.addListener) ecraTelemovel.addListener(reescreverBotao);
     aoMudarIdioma.push(function () { mudarEstado(portatil.getAttribute("data-pc")); escreverData(); });
 
     function atualizarHora() {

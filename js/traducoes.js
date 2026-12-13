@@ -261,6 +261,10 @@ window.TRADUCOES_LINHAS = (window.TRADUCOES_LINHAS || []).concat([
   [`Nenhuma entrega encontrada.`, `No deliveries found.`, `No se encontró ninguna entrega.`, `Aucune livraison trouvée.`, `Доставки не найдены.`],
   /* "Sistema" do portátil: ligar, ambiente de trabalho e ícones */
   [`Ligar o portátil`, `Turn on the laptop`, `Encender el portátil`, `Allumer l'ordinateur`, `Включить ноутбук`],
+  [`Ligar o telemóvel`, `Turn on the phone`, `Encender el móvil`, `Allumer le téléphone`, `Включить телефон`],
+  [`Desligar o telemóvel`, `Turn off the phone`, `Apagar el móvil`, `Éteindre le téléphone`, `Выключить телефон`],
+  [`Carrega no botão de ligar, na lateral do telemóvel`, `Press the power button on the side of the phone`, `Pulsa el botón de encendido, en el lateral del móvil`, `Appuie sur le bouton d'alimentation, sur le côté du téléphone`, `Нажми кнопку питания сбоку телефона`],
+  [`Toca na RouteTrack para abrir a aplicação`, `Tap RouteTrack to open the app`, `Toca RouteTrack para abrir la aplicación`, `Touche RouteTrack pour ouvrir l'application`, `Нажми RouteTrack, чтобы открыть приложение`],
   [`Logótipo da Pathfinder Technologies`, `Pathfinder Technologies logo`, `Logotipo de Pathfinder Technologies`, `Logo de Pathfinder Technologies`, `Логотип Pathfinder Technologies`],
   [`Carrega no botão de ligar, no canto do teclado`, `Press the power button in the corner of the keyboard`, `Pulsa el botón de encendido, en la esquina del teclado`, `Appuie sur le bouton d'alimentation, dans le coin du clavier`, `Нажми кнопку питания в углу клавиатуры`],
   [`Fechar a janela`, `Close the window`, `Cerrar la ventana`, `Fermer la fenêtre`, `Закрыть окно`],
