@@ -184,6 +184,7 @@ window.TRADUCOES_LINHAS = (window.TRADUCOES_LINHAS || []).concat([
   [`Fala connosco`, `Talk to us`, `Habla con nosotros`, `Parlez-nous`, `Свяжитесь с нами`],
   [`Tens alguma questão sobre a RouteTrack? Estamos aqui para ajudar.`, `Have a question about RouteTrack? We're here to help.`, `¿Tienes alguna pregunta sobre RouteTrack? Estamos aquí para ayudarte.`, `Une question sur RouteTrack ? Nous sommes là pour vous aider.`, `Есть вопрос о RouteTrack? Мы готовы помочь.`],
   [`Morada`, `Address`, `Dirección`, `Adresse`, `Адрес`],
+  [`Telefone`, `Phone`, `Teléfono`, `Téléphone`, `Телефон`],
   [`Lisboa, Portugal`, `Lisbon, Portugal`, `Lisboa, Portugal`, `Lisbonne, Portugal`, `Лиссабон, Португалия`],
   [`Horário`, `Opening hours`, `Horario`, `Horaires`, `Часы работы`],
   [`Segunda a Sexta — 9h às 18h`, `Monday to Friday — 9am to 6pm`, `Lunes a viernes — 9:00 a 18:00`, `Du lundi au vendredi — 9h à 18h`, `Понедельник — пятница, 9:00–18:00`],
@@ -260,6 +261,7 @@ window.TRADUCOES_LINHAS = (window.TRADUCOES_LINHAS || []).concat([
   [`Nenhuma entrega encontrada.`, `No deliveries found.`, `No se encontró ninguna entrega.`, `Aucune livraison trouvée.`, `Доставки не найдены.`],
   /* "Sistema" do portátil: ligar, ambiente de trabalho e ícones */
   [`Ligar o portátil`, `Turn on the laptop`, `Encender el portátil`, `Allumer l'ordinateur`, `Включить ноутбук`],
+  [`Logótipo da Pathfinder Technologies`, `Pathfinder Technologies logo`, `Logotipo de Pathfinder Technologies`, `Logo de Pathfinder Technologies`, `Логотип Pathfinder Technologies`],
   [`Carrega no botão de ligar, no canto do teclado`, `Press the power button in the corner of the keyboard`, `Pulsa el botón de encendido, en la esquina del teclado`, `Appuie sur le bouton d'alimentation, dans le coin du clavier`, `Нажми кнопку питания в углу клавиатуры`],
   [`Fechar a janela`, `Close the window`, `Cerrar la ventana`, `Fermer la fenêtre`, `Закрыть окно`],
   [`Recarregar a página`, `Reload the page`, `Recargar la página`, `Recharger la page`, `Обновить страницу`],
