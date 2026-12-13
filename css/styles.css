@@ -2141,6 +2141,15 @@ a { color: inherit; text-decoration: none; }
   margin: 0 auto;
 }
 
+/* Logótipo da Pathfinder Technologies por cima do título */
+.empresa-logo {
+  display: block;
+  width: auto;
+  height: clamp(72px, 10vw, 104px);
+  margin: 0 auto 18px;
+  filter: drop-shadow(0 4px 16px rgba(0, 0, 0, 0.5));
+}
+
 .nav-active {
   color: var(--accent) !important;
 }
@@ -2998,6 +3007,11 @@ section[id] { scroll-margin-top: 12px; }        /* 84px de padding − 68px do h
 }
 :root[data-tema="claro"] .hero h1,
 :root[data-tema="claro"] .hero .lead,
+/* No modo claro, o logótipo da empresa usa a versão com a barra preta */
+:root[data-tema="claro"] .empresa-logo {
+  content: url('../images/pathfinder-simbolo.png');
+  filter: drop-shadow(0 0 10px rgba(245, 245, 247, 0.9));
+}
 :root[data-tema="claro"] .empresa-hero h1,
 :root[data-tema="claro"] .empresa-hero .lead { text-shadow: none; }
 /* Empresa: a foto nota-se mais, por isso o texto pequeno leva cor mais escura e um brilho claro à volta */
