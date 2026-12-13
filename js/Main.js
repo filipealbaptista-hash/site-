@@ -250,7 +250,8 @@
      7. MAPA: SIMULAÇÃO DE ENTREGAS
      Em cada volta o entregador recebe uma rota NOVA:
        a) escolhe 2 a 4 entregas ao acaso no mapa;
-       b) ordena-as pela mais próxima (vizinho mais próximo);
+       b) testa todas as ordens possíveis e fica com a mais curta
+          (e mostra quantos km e g de CO₂ isso poupa);
        c) calcula o caminho pelas ruas (algoritmo de Dijkstra);
        d) percorre a rota e atualiza o painel.
      A rota seguinte começa onde a anterior acabou. Quando já não
@@ -355,19 +356,63 @@
       return { pontos: caminho, distancia: dist[chave(destino)] };
     }
 
-    /* ---- Ordena as entregas: vai sempre para a mais próxima ---- */
+    /* ---- Distância total de uma ordem de entregas ---- */
+    function distanciaTotal(origem, ordem) {
+      var total = 0, atual = origem;
+      ordem.forEach(function (p) {
+        total += caminhoMaisCurto(atual, p).distancia;
+        atual = p;
+      });
+      return total;
+    }
+
+    // Todas as ordens possíveis de uma lista (com 4 entregas são 24)
+    function todasAsOrdens(lista) {
+      if (lista.length <= 1) return [lista.slice()];
+      var resultado = [];
+      lista.forEach(function (p, i) {
+        var resto = lista.slice(0, i).concat(lista.slice(i + 1));
+        todasAsOrdens(resto).forEach(function (o) { resultado.push([p].concat(o)); });
+      });
+      return resultado;
+    }
+
+    /* ---- Ordena as entregas: testa TODAS as ordens e fica com a mais
+       curta (menos quilómetros = menos combustível e menos CO₂).
+       Ir sempre para a mais próxima pode obrigar a voltar para trás;
+       assim isso nunca acontece. ---- */
     function ordenarEntregas(origem, entregas) {
-      var ordem = [], atual = origem, resto = entregas.slice();
-      while (resto.length) {
-        var melhor = 0, menor = Infinity;
-        resto.forEach(function (p, i) {
-          var d = caminhoMaisCurto(atual, p).distancia;
-          if (d < menor) { menor = d; melhor = i; }
-        });
-        atual = resto.splice(melhor, 1)[0];
-        ordem.push(atual);
+      var melhor = entregas, menor = Infinity;
+      todasAsOrdens(entregas).forEach(function (ordem) {
+        // em caso de empate, prefere a que não obriga a dar meia-volta
+        var d = distanciaTotal(origem, ordem) + inversoes(montarCaminho(ordem).pontos) * 0.5;
+        if (d < menor) { menor = d; melhor = ordem; }
+      });
+      return melhor;
+    }
+
+    /* ---- Etiqueta da poupança: compara a rota otimizada com fazer as
+       entregas pela ordem em que chegaram ---- */
+    var METROS_POR_UNIDADE = 10;  // escala do mapa da demo
+    var CO2_POR_KM = 150;         // gramas de CO₂ por km (carrinha a gasóleo)
+    var poupancaEl = document.createElement("div");
+    poupancaEl.className = "map-poupanca";
+    poupancaEl.setAttribute("aria-live", "polite");
+    svg.parentNode.appendChild(poupancaEl);
+    var poupada = null;           // unidades poupadas na rota atual
+
+    function mostrarPoupanca() {
+      if (poupada === null) { poupancaEl.hidden = true; return; }
+      poupancaEl.hidden = false;
+      if (poupada <= 0) {
+        poupancaEl.innerHTML = '<strong>' + t("Rota otimizada") + '</strong><span>' + t("Já era a mais curta") + '</span>';
+        return;
       }
-      return ordem;
+      var km = poupada * METROS_POR_UNIDADE / 1000;
+      var kmTexto = km.toFixed(1);
+      if (usaVirgula()) kmTexto = kmTexto.replace(".", ",");
+      var co2 = Math.round(km * CO2_POR_KM);
+      poupancaEl.innerHTML = '<strong>' + t("Rota otimizada") + '</strong><span>−' + kmTexto + ' km · −' + co2 + ' g CO₂</span>';
     }
 
     function aleatorio(min, max) {
@@ -421,21 +466,48 @@
       return lista.map(function (p, i) { return (i ? "L " : "M ") + p[0] + " " + p[1]; }).join(" ");
     }
 
+    // Junta os troços (Dijkstra) de uma ordem de entregas num só caminho
+    function montarCaminho(ordem) {
+      var lista = [posicao], indices = [], atual = posicao;
+      ordem.forEach(function (destino) {
+        var troco = caminhoMaisCurto(atual, destino).pontos;
+        for (var i = 1; i < troco.length; i++) lista.push(troco[i]);
+        indices.push(lista.length - 1);
+        atual = destino;
+      });
+      return { pontos: lista, paragens: indices };
+    }
+
+    // Conta as vezes que o caminho dá meia-volta (A → B → A)
+    function inversoes(lista) {
+      var n = 0;
+      for (var i = 2; i < lista.length; i++) {
+        if (chave(lista[i]) === chave(lista[i - 2])) n++;
+      }
+      return n;
+    }
+
     // Cria uma rota nova a partir da posição atual
     function planearRota() {
       var quantas = Math.min(aleatorio(2, 4), distribuicao);
       var possiveis = pontosMapa.filter(function (p) { return chave(p) !== chave(posicao); });
-      var escolhidas = baralhar(possiveis).slice(0, quantas);
-      var ordem = ordenarEntregas(posicao, escolhidas);
 
-      pontos = [posicao];
-      paragens = [];
-      var atual = posicao;
-      ordem.forEach(function (destino) {
-        var troco = caminhoMaisCurto(atual, destino).pontos;
-        for (var i = 1; i < troco.length; i++) pontos.push(troco[i]);
-        paragens.push({ ponto: pontos.length - 1, morada: RUAS[aleatorio(0, RUAS.length - 1)] + ", " + aleatorio(1, 180) });
-        atual = destino;
+      // Um bom planeador evita inversões de marcha (voltar para trás na
+      // mesma rua): gastam tempo e combustível. Se as entregas sorteadas
+      // obrigarem a isso, a simulação sorteia outras (até 30 tentativas).
+      var escolhidas, ordem, caminho;
+      for (var tentativa = 0; tentativa < 30; tentativa++) {
+        escolhidas = baralhar(possiveis).slice(0, quantas);
+        ordem = ordenarEntregas(posicao, escolhidas);
+        caminho = montarCaminho(ordem);
+        if (inversoes(caminho.pontos) === 0) break;
+      }
+      poupada = distanciaTotal(posicao, escolhidas) - distanciaTotal(posicao, ordem);
+      mostrarPoupanca();
+
+      pontos = caminho.pontos;
+      paragens = caminho.paragens.map(function (indice) {
+        return { ponto: indice, morada: RUAS[aleatorio(0, RUAS.length - 1)] + ", " + aleatorio(1, 180) };
       });
 
       acumulada = [0];
@@ -480,6 +552,8 @@
       posicao = pontos[pontos.length - 1];
       moradaEl.textContent = t("A calcular a melhor rota…");
       tempoEl.textContent = "…";
+      poupada = null;
+      mostrarPoupanca();
       esperar(PAUSA_PLANEAR, function () {
         planearRota();
         seguirParaProxima();
@@ -553,7 +627,7 @@
     }
 
     // Ao mudar de língua, traduz o que estiver escrito no cartão "Próxima entrega"
-    aoMudarIdioma.push(function () { retraduzir(moradaEl); retraduzir(tempoEl); });
+    aoMudarIdioma.push(function () { retraduzir(moradaEl); retraduzir(tempoEl); mostrarPoupanca(); });
 
     concluidas = CONCLUIDAS_INICIO;
     distribuicao = DISTRIBUICAO_INICIO;
