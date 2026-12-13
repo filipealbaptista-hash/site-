@@ -3005,13 +3005,13 @@ section[id] { scroll-margin-top: 12px; }        /* 84px de padding − 68px do h
     linear-gradient(180deg, rgba(245, 245, 247, 0.45) 0%, rgba(245, 245, 247, 0.62) 60%, var(--bg) 100%),
     url('../images/empresa-bg.jpg') center/cover no-repeat;
 }
-:root[data-tema="claro"] .hero h1,
-:root[data-tema="claro"] .hero .lead,
 /* No modo claro, o logótipo da empresa usa a versão com a barra preta */
 :root[data-tema="claro"] .empresa-logo {
   content: url('../images/pathfinder-simbolo.png');
   filter: drop-shadow(0 0 10px rgba(245, 245, 247, 0.9));
 }
+:root[data-tema="claro"] .hero h1,
+:root[data-tema="claro"] .hero .lead,
 :root[data-tema="claro"] .empresa-hero h1,
 :root[data-tema="claro"] .empresa-hero .lead { text-shadow: none; }
 /* Empresa: a foto nota-se mais, por isso o texto pequeno leva cor mais escura e um brilho claro à volta */
