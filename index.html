@@ -80,7 +80,9 @@
             <!-- 1. Ecrã desligado -->
             <div class="pc-desligado" data-pc-ecra="desligado">
               <svg class="pc-desligado-icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v8"/><path d="M6.6 6.6a8 8 0 1 0 10.8 0"/></svg>
-              <p>Carrega no botão de ligar, no canto do teclado</p>
+              <!-- um texto para o portátil e outro para o telemóvel (ecrãs pequenos); o CSS mostra só um -->
+              <p class="so-pc">Carrega no botão de ligar, no canto do teclado</p>
+              <p class="so-tel">Carrega no botão de ligar, na lateral do telemóvel</p>
               <!-- seta a apontar para o botão no teclado -->
               <svg class="pc-seta" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 9v8H9"/></svg>
             </div>
@@ -120,7 +122,7 @@
                 </button>
               </div>
 
-              <p class="pc-dica">Clica na RouteTrack para abrir a aplicação</p>
+              <p class="pc-dica"><span class="so-pc">Clica na RouteTrack para abrir a aplicação</span><span class="so-tel">Toca na RouteTrack para abrir a aplicação</span></p>
 
               <!-- JANELAS das outras aplicações (pequenas, só para experimentar) -->
               <div class="pc-janela" data-janela="navegador" role="dialog" aria-label="Navegador" hidden>
@@ -453,7 +455,9 @@
             </div><!-- /app-corpo -->
           </div><!-- /dashboard-preview -->
           </div><!-- /portatil-ecra -->
-          <!-- Base do portátil (teclado e trackpad), deitada em perspetiva -->
+          <!-- Base do portátil (teclado e trackpad), deitada em perspetiva.
+               Em ecrãs pequenos o portátil vira telemóvel: a base desaparece e o
+               botão de ligar passa para a lateral direita (CSS, "Telemóvel") -->
           <div class="portatil-base">
             <div class="portatil-deck">
               <span class="pd-colunas pd-esq"></span>
