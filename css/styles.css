@@ -953,9 +953,41 @@ a { color: inherit; text-decoration: none; }
   .portatil .dashboard-header { padding: 52px 14px 10px; }
   .portatil .app-corpo { flex: 1; min-height: 0; }
   .portatil .app-ecras { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
-  /* O mapa estica até ao fundo do ecrã (sem espaço vazio por baixo) */
+  /* MAPA no telemóvel: o desenho é largo (520x320), por isso aparece inteiro
+     em cima (sem cortar a rota nem os bairros) e o cartão da próxima
+     entrega fica por baixo, como nas apps de entregas */
   .portatil .app-ecra[data-ecra="mapa"]:not([hidden]) { display: flex; flex-direction: column; }
-  .portatil .dashboard-map { flex: 1; height: auto; min-height: 200px; }
+  .portatil .dashboard-map {
+    flex: 1;
+    height: auto;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding-bottom: 12px;
+  }
+  /* Proporção 43/32: corta só as margens vazias do desenho, a rota
+     (dos dois lados) e os bairros ficam sempre à vista */
+  .portatil .map-bg-svg {
+    position: relative;
+    inset: auto;
+    flex: none;
+    height: auto;
+    aspect-ratio: 43 / 32;
+    border-bottom: 1px solid var(--border);
+  }
+  .portatil .map-location-badge { top: 8px; left: 8px; padding: 4px 9px; font-size: .68rem; gap: 6px; }
+  .portatil .map-location-badge small { display: none; }
+  .portatil .map-floating-card {
+    position: relative;
+    inset: auto;
+    margin: 0 12px;
+    padding: 12px 14px;
+  }
+  .portatil .fc-text { flex: 1; min-width: 0; }
+  .portatil .fc-text strong { white-space: nowrap; }
+  .portatil .fc-text span { line-height: 1.3; }
+  .portatil .fc-time { flex-shrink: 0; }
 }
 @media (max-width: 560px) and (prefers-reduced-motion: reduce) {
   .pc-seta { animation: none; }
