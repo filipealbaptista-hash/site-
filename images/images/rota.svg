@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+  <!-- ponto de partida -->
+  <circle cx="6" cy="19" r="2.5"/>
+  <!-- caminho com curvas -->
+  <path d="M8.5 19H15a3.5 3.5 0 0 0 0-7H9a3.5 3.5 0 0 1 0-7h3"/>
+  <!-- destino (pino) -->
+  <path d="M18 1.5a3.5 3.5 0 0 0-3.5 3.5c0 2.5 3.5 6 3.5 6s3.5-3.5 3.5-6A3.5 3.5 0 0 0 18 1.5z"/>
+  <circle cx="18" cy="5" r="1"/>
+</svg>
