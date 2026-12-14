@@ -581,6 +581,8 @@
     function fimDoDia() {
       moradaEl.textContent = t("Todas as entregas de hoje feitas!");
       tempoEl.textContent = "✓";
+      poupada = null;
+      mostrarPoupanca();
       esperar(PAUSA_FIM_DIA, function () {
         concluidas = CONCLUIDAS_INICIO;
         distribuicao = DISTRIBUICAO_INICIO;
@@ -842,17 +844,38 @@
         if (e.getAttribute("data-pc-ecra") === novo) e.removeAttribute("inert");
         else e.setAttribute("inert", "");
       });
-      // Em ecrãs pequenos o portátil passa a ser um telemóvel (CSS), e o botão diz isso
-      var tel = ecraTelemovel.matches;
+      // Em modo telemóvel o botão de ligar diz "telemóvel"
+      var tel = portatil.classList.contains("modo-tel");
       energia.setAttribute("aria-label", novo === "desligado"
         ? (tel ? t("Ligar o telemóvel") : t("Ligar o portátil"))
         : (tel ? t("Desligar o telemóvel") : t("Desligar o portátil")));
       energia.title = energia.getAttribute("aria-label");
     }
+
+    /* ---- Portátil ou telemóvel ----
+       Em ecrãs pequenos é sempre telemóvel. No computador, os botões
+       "Portátil" / "Telemóvel" por baixo deixam escolher. O CSS muda o
+       aspeto com a classe .modo-tel; o "sistema" continua igual. */
     var ecraTelemovel = window.matchMedia("(max-width: 560px)");
-    function reescreverBotao() { mudarEstado(portatil.getAttribute("data-pc")); }
-    if (ecraTelemovel.addEventListener) ecraTelemovel.addEventListener("change", reescreverBotao);
-    else if (ecraTelemovel.addListener) ecraTelemovel.addListener(reescreverBotao);
+    var botoesAparelho = document.querySelectorAll(".aparelho-troca [data-aparelho]");
+    var escolhaAparelho = "pc";
+    function aplicarAparelho() {
+      var tel = ecraTelemovel.matches || escolhaAparelho === "tel";
+      portatil.classList.toggle("modo-tel", tel);
+      botoesAparelho.forEach(function (b) {
+        b.setAttribute("aria-pressed", String(b.getAttribute("data-aparelho") === escolhaAparelho));
+      });
+      mudarEstado(portatil.getAttribute("data-pc") || "desligado");
+    }
+    botoesAparelho.forEach(function (b) {
+      b.addEventListener("click", function () {
+        escolhaAparelho = b.getAttribute("data-aparelho");
+        aplicarAparelho();
+      });
+    });
+    if (ecraTelemovel.addEventListener) ecraTelemovel.addEventListener("change", aplicarAparelho);
+    else if (ecraTelemovel.addListener) ecraTelemovel.addListener(aplicarAparelho);
+    aplicarAparelho();
     aoMudarIdioma.push(function () { mudarEstado(portatil.getAttribute("data-pc")); escreverData(); });
 
     function atualizarHora() {
