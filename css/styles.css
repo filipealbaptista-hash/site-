@@ -813,187 +813,242 @@ a { color: inherit; text-decoration: none; }
    sem teclado, e o botão de ligar na lateral direita.
    --------------------------------------------------------- */
 .so-tel { display: none; }
-@media (max-width: 560px) {
-  .so-pc { display: none; }
-  .so-tel { display: inline; }
-  p.so-tel { display: block; }
+.modo-tel .so-pc { display: none; }
+.modo-tel .so-tel { display: inline; }
+.modo-tel p.so-tel { display: block; }
 
-  .portatil {
-    position: relative;
-    max-width: 316px;
-    margin: 0 auto;
-    perspective: none;
-  }
-  /* Botões do volume, na lateral esquerda */
-  .portatil::before,
-  .portatil::after {
-    content: "";
-    position: absolute;
-    left: -4px;
-    width: 4px;
-    height: 44px;
-    border-radius: 3px 0 0 3px;
-    background: linear-gradient(90deg, #5c5f65, #3a3c41);
-  }
-  .portatil::before { top: 128px; }
-  .portatil::after { top: 182px; }
-
-  /* Corpo do telemóvel: moldura fina e cantos bem redondos */
-  .portatil-ecra {
-    padding: 9px;
-    border-radius: 44px;
-    box-shadow:
-      0 0 0 2px var(--pt-aluminio),
-      0 0 0 3.5px #2a2b2e,
-      0 30px 60px rgba(0, 0, 0, 0.45);
-  }
-  .portatil-ecra::after { inset: 9px; border-radius: 35px; }
-  .pc-so { inset: 9px; border-radius: 35px; }
-  .portatil .dashboard-preview { border-radius: 35px; overflow: hidden; }
-
-  /* "Ilha" da câmara, dentro do ecrã, em cima ao centro */
-  .portatil-notch {
-    top: 19px;
-    width: 86px;
-    height: 24px;
-    border-radius: 99px;
-    background: #000;
-    z-index: 6;
-  }
-  .portatil-notch i { top: 50%; left: auto; right: 12px; width: 8px; height: 8px; transform: translateY(-50%); }
-
-  /* Sem teclado: a base desaparece (mas o botão de ligar fica, na lateral) */
-  .portatil-base { position: static; height: 0; transform-style: flat; }
-  .portatil-base::after { display: none; }
-  .portatil-deck { position: static; height: 0; transform: none; transform-style: flat; background: none; box-shadow: none; }
-  .pd-colunas, .pd-teclado, .pd-trackpad, .pd-frente { display: none; }
-
-  /* Botão de ligar: na lateral direita, como num telemóvel a sério */
-  .pd-energia {
-    top: 160px;
-    right: -5px;
-    z-index: 3;
-    width: 5px;
-    height: 70px;
-    border: 0;
-    border-radius: 0 3px 3px 0;
-    background: linear-gradient(90deg, #3a3c41, #6b6e74);
-  }
-  .pd-energia::before { inset: -8px -22px -8px -16px; } /* área de toque maior */
-  .pd-energia svg, .pd-led { display: none; }
-  .pd-energia:hover, .pd-energia:focus-visible { background: var(--accent); }
-  .pd-energia:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
-  /* A seta do ecrã desligado aponta para a direita, para o botão */
-  .pc-seta { top: 178px; bottom: auto; right: 10px; transform: rotate(-45deg); animation-name: pcSetaTel; }
-  @keyframes pcSetaTel {
-    0%, 100% { transform: rotate(-45deg); }
-    50% { transform: rotate(-45deg) translate(3px, 3px); }
-  }
-
-  /* Barra de estado em cima: hora à esquerda, bateria à direita */
-  .pc-barra-tarefas {
-    top: 0;
-    bottom: auto;
-    height: 52px;
-    padding: 10px 26px 0 30px;
-    background: none;
-    border: 0;
-    backdrop-filter: none;
-    font-size: .8rem;
-  }
-  .pc-sistema { display: none; }
-  .pc-hora { order: -1; margin: 0 auto 0 0; font-weight: 600; color: #fff; }
-  .pc-barra-tarefas::after { /* bateria */
-    content: "";
-    width: 22px;
-    height: 11px;
-    border-radius: 3px;
-    background: linear-gradient(90deg, #fff 0 78%, transparent 78%);
-    box-shadow: 0 0 0 1.5px rgba(255, 255, 255, .55);
-  }
-
-  /* Ecrã inicial: ícones por baixo da barra e a "barra de casa" em baixo */
-  .pc-icones { top: 66px; left: 14px; right: 14px; grid-template-columns: repeat(3, 1fr); gap: 18px 4px; }
-  .pc-app { width: 72px; }
-  .pc-icone { width: 52px; height: 52px; border-radius: 15px; }
-  .pc-dica { bottom: 40px; padding: 0 24px; }
-  .pc-ambiente::after {
-    content: "";
-    position: absolute;
-    bottom: 10px;
-    left: 50%;
-    width: 110px;
-    height: 4px;
-    border-radius: 99px;
-    background: rgba(255, 255, 255, .75);
-    transform: translateX(-50%);
-  }
-
-  /* As outras apps abrem em ecrã inteiro (sobem de baixo) */
-  .pc-janela {
-    top: 0;
-    bottom: 0;
-    left: 0;
-    width: 100%;
-    padding-top: 52px;
-    border: 0;
-    border-radius: 0;
-    transform: none;
-    font-size: .82rem;
-    animation-name: pcJanelaTel;
-  }
-  @keyframes pcJanelaTel { from { opacity: 0; transform: translateY(40px); } }
-
-  /* A app RouteTrack: ecrã inteiro, com espaço em cima para a "ilha" */
-  .portatil .app-demo {
-    display: flex;
-    flex-direction: column;
-    height: 580px;
-  }
-  .portatil .dashboard-header { padding: 52px 14px 10px; }
-  .portatil .app-corpo { flex: 1; min-height: 0; }
-  .portatil .app-ecras { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
-  /* MAPA no telemóvel: o desenho é largo (520x320), por isso aparece inteiro
-     em cima (sem cortar a rota nem os bairros) e o cartão da próxima
-     entrega fica por baixo, como nas apps de entregas */
-  .portatil .app-ecra[data-ecra="mapa"]:not([hidden]) { display: flex; flex-direction: column; }
-  .portatil .dashboard-map {
-    flex: 1;
-    height: auto;
-    min-height: 0;
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-    padding-bottom: 12px;
-  }
-  /* Proporção 43/32: corta só as margens vazias do desenho, a rota
-     (dos dois lados) e os bairros ficam sempre à vista */
-  .portatil .map-bg-svg {
-    position: relative;
-    inset: auto;
-    flex: none;
-    height: auto;
-    aspect-ratio: 43 / 32;
-    border-bottom: 1px solid var(--border);
-  }
-  .portatil .map-location-badge { top: 8px; left: 8px; padding: 4px 9px; font-size: .68rem; gap: 6px; }
-  .portatil .map-location-badge small { display: none; }
-  .portatil .map-poupanca { top: 8px; right: 8px; padding: 4px 8px; }
-  .portatil .map-floating-card {
-    position: relative;
-    inset: auto;
-    margin: 0 12px;
-    padding: 12px 14px;
-  }
-  .portatil .fc-text { flex: 1; min-width: 0; }
-  .portatil .fc-text strong { white-space: nowrap; }
-  .portatil .fc-text span { line-height: 1.3; }
-  .portatil .fc-time { flex-shrink: 0; }
+.portatil.modo-tel {
+  position: relative;
+  max-width: 316px;
+  margin: 0 auto;
+  perspective: none;
 }
-@media (max-width: 560px) and (prefers-reduced-motion: reduce) {
-  .pc-seta { animation: none; }
-  .pc-janela { animation: none; }
+/* Botões do volume, na lateral esquerda */
+.portatil.modo-tel::before,
+.portatil.modo-tel::after {
+  content: "";
+  position: absolute;
+  left: -4px;
+  width: 4px;
+  height: 44px;
+  border-radius: 3px 0 0 3px;
+  background: linear-gradient(90deg, #5c5f65, #3a3c41);
 }
+.portatil.modo-tel::before { top: 128px; }
+.portatil.modo-tel::after { top: 182px; }
+
+/* Corpo do telemóvel: moldura fina e cantos bem redondos */
+.modo-tel .portatil-ecra {
+  padding: 9px;
+  border-radius: 44px;
+  box-shadow:
+    0 0 0 2px var(--pt-aluminio),
+    0 0 0 3.5px #2a2b2e,
+    0 30px 60px rgba(0, 0, 0, 0.45);
+}
+.modo-tel .portatil-ecra::after { inset: 9px; border-radius: 35px; }
+.modo-tel .pc-so { inset: 9px; border-radius: 35px; }
+.portatil.modo-tel .dashboard-preview { border-radius: 35px; overflow: hidden; }
+
+/* "Ilha" da câmara, dentro do ecrã, em cima ao centro */
+.modo-tel .portatil-notch {
+  top: 19px;
+  width: 86px;
+  height: 24px;
+  border-radius: 99px;
+  background: #000;
+  z-index: 6;
+}
+.modo-tel .portatil-notch i { top: 50%; left: auto; right: 12px; width: 8px; height: 8px; transform: translateY(-50%); }
+
+/* Sem teclado: a base desaparece (mas o botão de ligar fica, na lateral) */
+.modo-tel .portatil-base { position: static; height: 0; transform-style: flat; }
+.modo-tel .portatil-base::after { display: none; }
+.modo-tel .portatil-deck { position: static; height: 0; transform: none; transform-style: flat; background: none; box-shadow: none; }
+.modo-tel .pd-colunas, .modo-tel .pd-teclado, .modo-tel .pd-trackpad, .modo-tel .pd-frente { display: none; }
+
+/* Botão de ligar: na lateral direita, como num telemóvel a sério */
+.modo-tel .pd-energia {
+  top: 160px;
+  right: -5px;
+  z-index: 3;
+  width: 5px;
+  height: 70px;
+  border: 0;
+  border-radius: 0 3px 3px 0;
+  background: linear-gradient(90deg, #3a3c41, #6b6e74);
+}
+.modo-tel .pd-energia::before { inset: -8px -22px -8px -16px; } /* área de toque maior */
+.modo-tel .pd-energia svg, .modo-tel .pd-led { display: none; }
+.modo-tel .pd-energia:hover, .modo-tel .pd-energia:focus-visible { background: var(--accent); }
+.modo-tel .pd-energia:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+/* A seta do ecrã desligado aponta para a direita, para o botão */
+.modo-tel .pc-seta { top: 178px; bottom: auto; right: 10px; transform: rotate(-45deg); animation-name: pcSetaTel; }
+@keyframes pcSetaTel {
+  0%, 100% { transform: rotate(-45deg); }
+  50% { transform: rotate(-45deg) translate(3px, 3px); }
+}
+
+/* Barra de estado em cima: hora à esquerda, bateria à direita */
+.modo-tel .pc-barra-tarefas {
+  top: 0;
+  bottom: auto;
+  height: 52px;
+  padding: 10px 26px 0 30px;
+  background: none;
+  border: 0;
+  backdrop-filter: none;
+  font-size: .8rem;
+}
+.modo-tel .pc-sistema { display: none; }
+.modo-tel .pc-hora { order: -1; margin: 0 auto 0 0; font-weight: 600; color: #fff; }
+.modo-tel .pc-barra-tarefas::after { /* bateria */
+  content: "";
+  width: 22px;
+  height: 11px;
+  border-radius: 3px;
+  background: linear-gradient(90deg, #fff 0 78%, transparent 78%);
+  box-shadow: 0 0 0 1.5px rgba(255, 255, 255, .55);
+}
+
+/* Ecrã inicial: ícones por baixo da barra e a "barra de casa" em baixo */
+.modo-tel .pc-icones { top: 66px; left: 14px; right: 14px; grid-template-columns: repeat(3, 1fr); gap: 18px 4px; }
+.modo-tel .pc-app { width: 72px; }
+.modo-tel .pc-icone { width: 52px; height: 52px; border-radius: 15px; }
+.modo-tel .pc-dica { bottom: 40px; padding: 0 24px; }
+.modo-tel .pc-ambiente::after {
+  content: "";
+  position: absolute;
+  bottom: 10px;
+  left: 50%;
+  width: 110px;
+  height: 4px;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, .75);
+  transform: translateX(-50%);
+}
+
+/* As outras apps abrem em ecrã inteiro (sobem de baixo) */
+.modo-tel .pc-janela {
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  padding-top: 52px;
+  border: 0;
+  border-radius: 0;
+  transform: none;
+  font-size: .82rem;
+  animation-name: pcJanelaTel;
+}
+@keyframes pcJanelaTel { from { opacity: 0; transform: translateY(40px); } }
+
+/* A app RouteTrack: ecrã inteiro, com espaço em cima para a "ilha" */
+.portatil.modo-tel .app-demo {
+  display: flex;
+  flex-direction: column;
+  height: 580px;
+}
+.portatil.modo-tel .dashboard-header { padding: 52px 14px 10px; }
+.portatil.modo-tel .app-corpo { flex: 1; min-height: 0; }
+.portatil.modo-tel .app-ecras { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
+/* MAPA no telemóvel: o desenho é largo (520x320), por isso aparece inteiro
+   em cima (sem cortar a rota nem os bairros) e o cartão da próxima
+   entrega fica por baixo, como nas apps de entregas */
+.portatil.modo-tel .app-ecra[data-ecra="mapa"]:not([hidden]) { display: flex; flex-direction: column; }
+.portatil.modo-tel .dashboard-map {
+  flex: 1;
+  height: auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-bottom: 12px;
+}
+/* Proporção 43/32: corta só as margens vazias do desenho, a rota
+   (dos dois lados) e os bairros ficam sempre à vista */
+.portatil.modo-tel .map-bg-svg {
+  position: relative;
+  inset: auto;
+  flex: none;
+  height: auto;
+  aspect-ratio: 43 / 32;
+  border-bottom: 1px solid var(--border);
+}
+.portatil.modo-tel .map-location-badge { top: 8px; left: 8px; padding: 4px 9px; font-size: .68rem; gap: 6px; }
+.portatil.modo-tel .map-location-badge small { display: none; }
+.portatil.modo-tel .map-poupanca { top: 8px; right: 8px; padding: 4px 8px; }
+.portatil.modo-tel .map-floating-card {
+  position: relative;
+  inset: auto;
+  margin: 0 12px;
+  padding: 12px 14px;
+}
+.portatil.modo-tel .fc-text { flex: 1; min-width: 0; }
+.portatil.modo-tel .fc-text strong { white-space: nowrap; }
+.portatil.modo-tel .fc-text span { line-height: 1.3; }
+.portatil.modo-tel .fc-time { flex-shrink: 0; }
+@media (prefers-reduced-motion: reduce) {
+.modo-tel .pc-seta { animation: none; }
+.modo-tel .pc-janela { animation: none; }
+}
+
+/* Menu da app em linha, por cima (como numa app de telemóvel) */
+.modo-tel .app-corpo { flex-direction: column; }
+.modo-tel .app-menu {
+  width: auto;
+  flex-direction: row;
+  gap: 2px;
+  padding: 6px;
+  border-right: 0;
+  border-bottom: 1px solid var(--border);
+}
+.modo-tel .app-tab { flex: 1; min-width: 0; padding: 6px 2px; font-size: 0.62rem; gap: 3px; }
+.modo-tel .app-tab span { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.modo-tel .app-ecra:not([data-ecra="mapa"]) { padding: 10px; }
+.modo-tel .ae-id { display: none; }
+.modo-tel .app-pessoa { gap: 8px; padding: 7px 8px; }
+.modo-tel .ap-progresso { flex-basis: 48px; }
+.modo-tel .app-kpis > div { padding: 6px 8px; }
+.modo-tel .app-kpis small { white-space: normal; line-height: 1.15; }
+.modo-tel .app-kpis strong { font-size: 0.9rem; }
+.modo-tel .ag-barras { gap: 5px; padding: 18px 8px 6px; }
+.modo-tel .db-tag { display: none; }
+.modo-tel .app-fechar { margin-left: auto; }
+
+/* Botões "Portátil / Telemóvel" por baixo da demo (só no computador) */
+.aparelho-troca {
+  display: flex;
+  justify-content: center;
+  gap: 4px;
+  width: max-content;
+  margin: 22px auto 0;
+  padding: 4px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--border);
+}
+.aparelho-troca button {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 16px;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  color: var(--muted);
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background .2s, color .2s;
+}
+.aparelho-troca svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.aparelho-troca button:hover { color: var(--text); }
+.aparelho-troca button[aria-pressed="true"] { background: var(--accent); color: #fff; }
+.aparelho-troca button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+@media (max-width: 560px) { .aparelho-troca { display: none; } }
+:root[data-tema="claro"] .aparelho-troca { background: rgba(0, 0, 0, 0.04); }
 
 /* ---- Demonstração da aplicação: menu lateral + 4 ecrãs ---- */
 .app-demo {
