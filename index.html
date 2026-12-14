@@ -456,8 +456,9 @@
           </div><!-- /dashboard-preview -->
           </div><!-- /portatil-ecra -->
           <!-- Base do portátil (teclado e trackpad), deitada em perspetiva.
-               Em ecrãs pequenos o portátil vira telemóvel: a base desaparece e o
-               botão de ligar passa para a lateral direita (CSS, "Telemóvel") -->
+               Em ecrãs pequenos (ou com o botão "Telemóvel") o portátil vira telemóvel:
+               a base desaparece e o botão de ligar passa para a lateral direita
+               (CSS, "Telemóvel", classe .modo-tel) -->
           <div class="portatil-base">
             <div class="portatil-deck">
               <span class="pd-colunas pd-esq"></span>
@@ -473,6 +474,17 @@
             </div>
           </div>
           </div><!-- /portatil -->
+          <!-- Trocar entre portátil e telemóvel (só no computador; Main.js, secção 7c) -->
+          <div class="aparelho-troca" role="group" aria-label="Ver a demonstração num">
+            <button type="button" data-aparelho="pc" aria-pressed="true">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="11" rx="1.5"/><path d="M2 19h20"/></svg>
+              <span>Portátil</span>
+            </button>
+            <button type="button" data-aparelho="tel" aria-pressed="false">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg>
+              <span>Telemóvel</span>
+            </button>
+          </div>
         </div>
 
       </div>
