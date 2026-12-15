@@ -48,6 +48,14 @@
   // Línguas que usam vírgula nas casas decimais (99,2) — as outras usam ponto (99.2)
   function usaVirgula() { return ["pt", "es", "fr", "ru"].indexOf(idiomaAtual) >= 0; }
 
+  // Em ecrãs grandes o site tem "zoom" (styles.css, início). As medidas do
+  // getBoundingClientRect vêm ampliadas, mas os estilos em px são ampliados
+  // outra vez; dividir por este fator (tamanho no ecrã / tamanho real) desfaz isso.
+  function zoomDaPagina() {
+    var b = document.body;
+    return b && b.offsetWidth ? b.getBoundingClientRect().width / b.offsetWidth : 1;
+  }
+
   /* =========================================================
      0. MODO CLARO / ESCURO
      Cria o botão no header de todas as páginas e guarda a
@@ -928,8 +936,9 @@
         fecharJanelas();
         var r = b.querySelector(".pc-icone").getBoundingClientRect();
         var a = app.getBoundingClientRect();
-        app.style.setProperty("--abrir-x", (r.left + r.width / 2 - a.left) + "px");
-        app.style.setProperty("--abrir-y", (r.top + r.height / 2 - a.top) + "px");
+        var z = zoomDaPagina(); // zoom do site em ecrãs grandes
+        app.style.setProperty("--abrir-x", (r.left + r.width / 2 - a.left) / z + "px");
+        app.style.setProperty("--abrir-y", (r.top + r.height / 2 - a.top) / z + "px");
         mudarEstado("app");
         focar(app.querySelector(".app-tab.ativo"));
       });
@@ -1316,11 +1325,15 @@
     wrap.classList.add("steps-animado");
     var vertical = false, primeiro, ultimo;
 
+    // Zoom do site em ecrãs grandes (ver zoomDaPagina, no início)
+    var zoomDoSite = zoomDaPagina;
+
     // Centro de um número, medido em relação ao bloco dos passos
     function centro(el) {
+      var z = zoomDoSite();
       var w = wrap.getBoundingClientRect();
       var r = el.getBoundingClientRect();
-      return { x: r.left + r.width / 2 - w.left, y: r.top + r.height / 2 - w.top };
+      return { x: (r.left + r.width / 2 - w.left) / z, y: (r.top + r.height / 2 - w.top) / z };
     }
 
     // Coloca a linha exatamente entre o primeiro e o último número
@@ -1397,15 +1410,15 @@
         entrou = true;
         return 1;
       }
-      var p;
+      var p, z = zoomDoSite();
       if (vertical) {
         // Telemóvel: a bola acompanha uma "marca" a 60% da altura do ecrã
-        var inicioLinha = r.top + primeiro.y;
-        p = (vh * 0.6 - inicioLinha) / (ultimo.y - primeiro.y);
+        var inicioLinha = r.top + primeiro.y * z;
+        p = (vh * 0.6 - inicioLinha) / ((ultimo.y - primeiro.y) * z);
         entrou = vh * 0.6 >= inicioLinha - 40;
       } else {
         // Computador: a linha enche enquanto o bloco sobe de 85% para 35% do ecrã
-        var y = r.top + primeiro.y;
+        var y = r.top + primeiro.y * z;
         p = (vh * 0.85 - y) / (vh * 0.45);
         entrou = y <= vh * 0.88;
       }
