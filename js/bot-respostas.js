@@ -439,11 +439,11 @@ window.BOT_DADOS = {
       id: "apagar", prioridade: 4,
       palavras: ["apagar conta", "eliminar conta", "apagar a conta", "apagar a minha conta", "apago a minha conta", "eliminar a conta", "eliminar a minha conta", "=apagar", "=apago", "=eliminar", "apagar os meus dados", "apagar dados", "eliminar dados", "delete account", "delete my data", "delete my account", "borrar cuenta", "eliminar cuenta", "borrar mis datos", "supprimer compte", "supprimer mon compte", "supprimer mes donnees", "удалить аккаунт", "удалить данные"],
       resposta: {
-        pt: "Para apagar a conta ou os teus dados, envia um email para <strong>pathfindertechnologies@gmail.com</strong>. Respondemos no máximo em 30 dias, e os dados são apagados ou tornados anónimos.",
-        en: "To delete your account or your data, send an email to <strong>pathfindertechnologies@gmail.com</strong>. We reply within 30 days at most, and the data is deleted or anonymised.",
-        es: "Para borrar la cuenta o tus datos, envía un email a <strong>pathfindertechnologies@gmail.com</strong>. Respondemos en un máximo de 30 días, y los datos se borran o se anonimizan.",
-        fr: "Pour supprimer votre compte ou vos données, envoyez un e-mail à <strong>pathfindertechnologies@gmail.com</strong>. Nous répondons sous 30 jours maximum, et les données sont supprimées ou anonymisées.",
-        ru: "Чтобы удалить аккаунт или свои данные, напишите на <strong>pathfindertechnologies@gmail.com</strong>. Мы отвечаем не позднее чем через 30 дней, данные удаляются или обезличиваются."
+        pt: "Para apagar a conta ou os teus dados, envia um email para <strong>pathfindertechnologieslda@gmail.com</strong>. Respondemos no máximo em 30 dias, e os dados são apagados ou tornados anónimos.",
+        en: "To delete your account or your data, send an email to <strong>pathfindertechnologieslda@gmail.com</strong>. We reply within 30 days at most, and the data is deleted or anonymised.",
+        es: "Para borrar la cuenta o tus datos, envía un email a <strong>pathfindertechnologieslda@gmail.com</strong>. Respondemos en un máximo de 30 días, y los datos se borran o se anonimizan.",
+        fr: "Pour supprimer votre compte ou vos données, envoyez un e-mail à <strong>pathfindertechnologieslda@gmail.com</strong>. Nous répondons sous 30 jours maximum, et les données sont supprimées ou anonymisées.",
+        ru: "Чтобы удалить аккаунт или свои данные, напишите на <strong>pathfindertechnologieslda@gmail.com</strong>. Мы отвечаем не позднее чем через 30 дней, данные удаляются или обезличиваются."
       },
       sugestoes: ["dados", "cancelar"]
     },
@@ -463,11 +463,11 @@ window.BOT_DADOS = {
       id: "contacto", prioridade: 2,
       palavras: ["falar com", "pessoa", "humano", "contacto", "contactar", "contato", "=email", "e-mail", "telefone", "ligar", "apoio", "suporte", "talk to", "human", "person", "contact", "support", "=phone", "=call", "hablar con", "persona", "soporte", "telefono", "parler a", "humain", "quelqu'un", "assistance", "связаться", "человек", "оператор", "поддержк", "почт"],
       resposta: {
-        pt: "📞 Podes falar com a nossa equipa pelo <a href=\"contacto.html\">formulário de contacto</a>, pelo email <strong>pathfindertechnologies@gmail.com</strong> ou pelo telefone <strong>243 926 719</strong>. Respondemos de segunda a sexta, das 9h às 18h.",
-        en: "📞 You can reach our team through the <a href=\"contacto.html\">contact form</a>, by email at <strong>pathfindertechnologies@gmail.com</strong> or by phone on <strong>+351 243 926 719</strong>. We reply Monday to Friday, 9am to 6pm.",
-        es: "📞 Puedes hablar con nuestro equipo con el <a href=\"contacto.html\">formulario de contacto</a>, por email en <strong>pathfindertechnologies@gmail.com</strong> o por teléfono al <strong>+351 243 926 719</strong>. Respondemos de lunes a viernes, de 9:00 a 18:00.",
-        fr: "📞 Vous pouvez joindre notre équipe via le <a href=\"contacto.html\">formulaire de contact</a>, par e-mail à <strong>pathfindertechnologies@gmail.com</strong> ou par téléphone au <strong>+351 243 926 719</strong>. Nous répondons du lundi au vendredi, de 9h à 18h.",
-        ru: "📞 Связаться с командой можно через <a href=\"contacto.html\">форму обратной связи</a>, по email <strong>pathfindertechnologies@gmail.com</strong> или по телефону <strong>+351 243 926 719</strong>. Мы отвечаем с понедельника по пятницу, с 9:00 до 18:00."
+        pt: "📞 Podes falar com a nossa equipa pelo <a href=\"contacto.html\">formulário de contacto</a>, pelo email <strong>pathfindertechnologieslda@gmail.com</strong> ou pelo telefone <strong>243 926 719</strong>. Respondemos de segunda a sexta, das 9h às 18h.",
+        en: "📞 You can reach our team through the <a href=\"contacto.html\">contact form</a>, by email at <strong>pathfindertechnologieslda@gmail.com</strong> or by phone on <strong>+351 243 926 719</strong>. We reply Monday to Friday, 9am to 6pm.",
+        es: "📞 Puedes hablar con nuestro equipo con el <a href=\"contacto.html\">formulario de contacto</a>, por email en <strong>pathfindertechnologieslda@gmail.com</strong> o por teléfono al <strong>+351 243 926 719</strong>. Respondemos de lunes a viernes, de 9:00 a 18:00.",
+        fr: "📞 Vous pouvez joindre notre équipe via le <a href=\"contacto.html\">formulaire de contact</a>, par e-mail à <strong>pathfindertechnologieslda@gmail.com</strong> ou par téléphone au <strong>+351 243 926 719</strong>. Nous répondons du lundi au vendredi, de 9h à 18h.",
+        ru: "📞 Связаться с командой можно через <a href=\"contacto.html\">форму обратной связи</a>, по email <strong>pathfindertechnologieslda@gmail.com</strong> или по телефону <strong>+351 243 926 719</strong>. Мы отвечаем с понедельника по пятницу, с 9:00 до 18:00."
       },
       sugestoes: ["demo", "horario"]
     },
@@ -729,11 +729,11 @@ window.BOT_DADOS = {
       id: "fatura", prioridade: 5,
       palavras: ["fatura com nif", "=nif", "numero de contribuinte", "dados de faturacao", "segunda via", "vat number", "tax id", "billing details", "=cif", "datos de facturacion", "numero de tva", "=siret", "=инн", "реквизиты"],
       resposta: {
-        pt: "🧾 As faturas são emitidas em nome da tua empresa, com o <strong>NIF</strong>, e enviadas por email todos os meses (ou uma vez por ano, se pagares ao ano). Para mudar os dados de faturação ou pedir uma segunda via, usa as definições da conta ou escreve para <strong>pathfindertechnologies@gmail.com</strong>.",
-        en: "🧾 Invoices are issued in your company's name, with its <strong>VAT number</strong>, and sent by email every month (or once a year, if you pay yearly). To change your billing details or request a copy, use the account settings or write to <strong>pathfindertechnologies@gmail.com</strong>.",
-        es: "🧾 Las facturas se emiten a nombre de tu empresa, con su <strong>número fiscal</strong>, y se envían por email cada mes (o una vez al año, si pagas al año). Para cambiar los datos de facturación o pedir una copia, usa los ajustes de la cuenta o escribe a <strong>pathfindertechnologies@gmail.com</strong>.",
-        fr: "🧾 Les factures sont émises au nom de votre entreprise, avec son <strong>numéro de TVA</strong>, et envoyées par e-mail chaque mois (ou une fois par an, si vous payez à l'année). Pour modifier vos données de facturation ou demander un duplicata, utilisez les paramètres du compte ou écrivez à <strong>pathfindertechnologies@gmail.com</strong>.",
-        ru: "🧾 Счета выставляются на вашу компанию с её <strong>налоговым номером</strong> и приходят на email каждый месяц (или раз в год при годовой оплате). Чтобы изменить реквизиты или запросить копию, используйте настройки аккаунта или напишите на <strong>pathfindertechnologies@gmail.com</strong>."
+        pt: "🧾 As faturas são emitidas em nome da tua empresa, com o <strong>NIF</strong>, e enviadas por email todos os meses (ou uma vez por ano, se pagares ao ano). Para mudar os dados de faturação ou pedir uma segunda via, usa as definições da conta ou escreve para <strong>pathfindertechnologieslda@gmail.com</strong>.",
+        en: "🧾 Invoices are issued in your company's name, with its <strong>VAT number</strong>, and sent by email every month (or once a year, if you pay yearly). To change your billing details or request a copy, use the account settings or write to <strong>pathfindertechnologieslda@gmail.com</strong>.",
+        es: "🧾 Las facturas se emiten a nombre de tu empresa, con su <strong>número fiscal</strong>, y se envían por email cada mes (o una vez al año, si pagas al año). Para cambiar los datos de facturación o pedir una copia, usa los ajustes de la cuenta o escribe a <strong>pathfindertechnologieslda@gmail.com</strong>.",
+        fr: "🧾 Les factures sont émises au nom de votre entreprise, avec son <strong>numéro de TVA</strong>, et envoyées par e-mail chaque mois (ou une fois par an, si vous payez à l'année). Pour modifier vos données de facturation ou demander un duplicata, utilisez les paramètres du compte ou écrivez à <strong>pathfindertechnologieslda@gmail.com</strong>.",
+        ru: "🧾 Счета выставляются на вашу компанию с её <strong>налоговым номером</strong> и приходят на email каждый месяц (или раз в год при годовой оплате). Чтобы изменить реквизиты или запросить копию, используйте настройки аккаунта или напишите на <strong>pathfindertechnologieslda@gmail.com</strong>."
       },
       sugestoes: ["pagamento", "iva"]
     },
@@ -789,11 +789,11 @@ window.BOT_DADOS = {
       id: "emprego", prioridade: 5,
       palavras: ["emprego", "trabalhar convosco", "trabalhar para voces", "=vagas", "=vaga", "estagio", "candidatura", "curriculo", "recrutamento", "=job", "=jobs", "careers", "internship", "work for you", "work with you", "=empleo", "trabajar con vosotros", "practicas", "curriculum", "=emploi", "travailler chez", "travailler avec vous", "candidature", "работа у вас", "ваканси", "стажировк", "резюме"],
       resposta: {
-        pt: "💼 Obrigado pelo interesse em trabalhar connosco! Envia o teu currículo e uma pequena apresentação para <strong>pathfindertechnologies@gmail.com</strong>, com o assunto <em>Candidatura</em>. Respondemos a todas as candidaturas.",
-        en: "💼 Thanks for your interest in working with us! Send your CV and a short introduction to <strong>pathfindertechnologies@gmail.com</strong>, with the subject <em>Application</em>. We reply to every application.",
-        es: "💼 ¡Gracias por tu interés en trabajar con nosotros! Envía tu currículum y una breve presentación a <strong>pathfindertechnologies@gmail.com</strong>, con el asunto <em>Candidatura</em>. Respondemos a todas las candidaturas.",
-        fr: "💼 Merci de votre intérêt pour travailler avec nous ! Envoyez votre CV et une courte présentation à <strong>pathfindertechnologies@gmail.com</strong>, avec l'objet <em>Candidature</em>. Nous répondons à toutes les candidatures.",
-        ru: "💼 Спасибо за интерес к работе у нас! Отправьте резюме и короткое сопроводительное письмо на <strong>pathfindertechnologies@gmail.com</strong> с темой <em>Отклик</em>. Мы отвечаем на все отклики."
+        pt: "💼 Obrigado pelo interesse em trabalhar connosco! Envia o teu currículo e uma pequena apresentação para <strong>pathfindertechnologieslda@gmail.com</strong>, com o assunto <em>Candidatura</em>. Respondemos a todas as candidaturas.",
+        en: "💼 Thanks for your interest in working with us! Send your CV and a short introduction to <strong>pathfindertechnologieslda@gmail.com</strong>, with the subject <em>Application</em>. We reply to every application.",
+        es: "💼 ¡Gracias por tu interés en trabajar con nosotros! Envía tu currículum y una breve presentación a <strong>pathfindertechnologieslda@gmail.com</strong>, con el asunto <em>Candidatura</em>. Respondemos a todas las candidaturas.",
+        fr: "💼 Merci de votre intérêt pour travailler avec nous ! Envoyez votre CV et une courte présentation à <strong>pathfindertechnologieslda@gmail.com</strong>, avec l'objet <em>Candidature</em>. Nous répondons à toutes les candidatures.",
+        ru: "💼 Спасибо за интерес к работе у нас! Отправьте резюме и короткое сопроводительное письмо на <strong>pathfindertechnologieslda@gmail.com</strong> с темой <em>Отклик</em>. Мы отвечаем на все отклики."
       },
       sugestoes: ["empresa", "morada"]
     },
